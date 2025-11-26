@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos - Language Playing</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuente Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#E0F2FE',
+                            DEFAULT: '#0EA5E9',
+                            dark: '#0284C7',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                            '100%': { transform: 'translateY(0px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- NAV -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-200 bg-white/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 py-3">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="bg-brand text-white p-2 rounded-xl">
+                    <i class="fa-solid fa-shapes text-xl"></i>
+                </div>
+                <span class="self-center text-2xl font-extrabold whitespace-nowrap text-slate-800 tracking-tight">Language<span class="text-brand">Playing</span></span>
+            </a>
+            
+            <button data-collapse-toggle="navbar-sticky" type="button" class="md:hidden p-2 text-gray-500 rounded-lg hover:bg-gray-100" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+            
+            <div class="hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li><a href="index.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Inicio</a></li>
+                    <li><a href="cursos.html" class="block py-2 px-3 text-brand font-bold bg-transparent md:p-0" aria-current="page">Cursos</a></li>
+                    <li><a href="juegos.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Juegos</a></li>
+                    <li><a href="comunidad.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Comunidad</a></li>
+                </ul>
+            </div>
+            
+             <div class="hidden md:flex md:order-2">
+                <a href="usuario.html" class="text-white bg-slate-900 hover:bg-slate-800 font-medium rounded-full text-sm px-5 py-2.5 transition transform hover:scale-105">
+                    <i class="fa-regular fa-user mr-2"></i> Iniciar Sesión
+                </a>
+            </div>
+        </div>
+        
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <ul class="flex flex-col p-4 font-medium">
+                <li><a href="index.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Inicio</a></li>
+                <li><a href="cursos.html" class="block py-2 px-3 text-brand bg-blue-50 rounded">Cursos</a></li>
+                <li><a href="usuario.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded font-bold">👤 Iniciar Sesión</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HEADER / HERO -->
+    <section class="pt-32 pb-12 px-4 relative overflow-hidden">
+        <!-- Blobs decorativos -->
+        <div class="absolute top-10 left-1/4 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-10 right-1/4 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <div class="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-wider text-brand-dark uppercase bg-blue-100 rounded-full">
+                📚 Catálogo de Idiomas
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight">
+                Elige tu próxima <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-purple-600">misión lingüística.</span>
+            </h1>
+            <p class="text-lg text-slate-500 mb-10 max-w-2xl mx-auto">
+                Selecciona un idioma para comenzar tu aventura. Aprende jugando y diviértete en el proceso.
+            </p>
+        </div>
+    </section>
+
+    <!-- GRID DE CURSOS -->
+    <section class="px-4 pb-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- CURSO 1: INGLÉS (Bandera Británica) -->
+            <div class="group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-100 overflow-hidden relative hover:-translate-y-2 cursor-pointer">
+                <div class="h-56 bg-blue-600 relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                    <!-- IMAGEN DE BANDERA -->
+                    <img src="https://flagcdn.com/w320/gb.png" alt="Bandera Reino Unido" class="w-32 h-auto shadow-2xl animate-float transform rotate-3 rounded-md">
+                </div>
+                <div class="p-8">
+                    <h3 class="text-3xl font-extrabold text-slate-900 mb-3 group-hover:text-blue-600 transition">Inglés</h3>
+                    <p class="text-slate-500 mb-8 leading-relaxed text-lg">
+                        El idioma universal. Domina desde conversaciones casuales hasta negocios internacionales.
+                    </p>
+                    <!-- ENLACE ACTUALIZADO: ingles.html -->
+                    <a href="ingles.html" class="block w-full text-center bg-blue-600 text-white px-6 py-4 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-500/30 text-lg">
+                        Empezar
+                    </a>
+                </div>
+            </div>
+
+            <!-- CURSO 2: FRANCÉS (Bandera Francia) -->
+            <div class="group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-100 overflow-hidden relative hover:-translate-y-2 cursor-pointer">
+                <div class="h-56 bg-indigo-500 relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                    <!-- IMAGEN DE BANDERA -->
+                    <img src="https://flagcdn.com/w320/fr.png" alt="Bandera Francia" class="w-32 h-auto shadow-2xl animate-float transform -rotate-3 rounded-md">
+                </div>
+                <div class="p-8">
+                    <h3 class="text-3xl font-extrabold text-slate-900 mb-3 group-hover:text-indigo-600 transition">Francés</h3>
+                    <p class="text-slate-500 mb-8 leading-relaxed text-lg">
+                        Sumérgete en el idioma del arte, la moda y la diplomacia. ¡Ohlalá!
+                    </p>
+                    <!-- ENLACE ACTUALIZADO: frances.html -->
+                    <a href="frances.html" class="block w-full text-center bg-indigo-600 text-white px-6 py-4 rounded-xl font-bold hover:bg-indigo-700 transition shadow-lg shadow-indigo-500/30 text-lg">
+                        Empezar
+                    </a>
+                </div>
+            </div>
+
+            <!-- CURSO 3: JAPONÉS (Bandera Japón) -->
+            <div class="group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-100 overflow-hidden relative hover:-translate-y-2 cursor-pointer">
+                <div class="h-56 bg-red-500 relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                    <!-- IMAGEN DE BANDERA -->
+                    <img src="https://flagcdn.com/w320/jp.png" alt="Bandera Japón" class="w-32 h-auto shadow-2xl animate-float transform rotate-2 rounded-md border-2 border-white/20">
+                </div>
+                <div class="p-8">
+                    <h3 class="text-3xl font-extrabold text-slate-900 mb-3 group-hover:text-red-600 transition">Japonés</h3>
+                    <p class="text-slate-500 mb-8 leading-relaxed text-lg">
+                        Descubre una cultura fascinante. Aprende Hiragana, Katakana y tus primeros Kanjis.
+                    </p>
+                    <!-- ENLACE ACTUALIZADO: japones.html -->
+                    <a href="japones.html" class="block w-full text-center bg-red-500 text-white px-6 py-4 rounded-xl font-bold hover:bg-red-600 transition shadow-lg shadow-red-500/30 text-lg">
+                        Empezar
+                    </a>
+                </div>
+            </div>
+
+            <!-- CURSO 4: RUSO (Bandera Rusia) -->
+            <div class="group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-100 overflow-hidden relative hover:-translate-y-2 cursor-pointer">
+                <div class="h-56 bg-sky-600 relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                    <!-- IMAGEN DE BANDERA -->
+                    <img src="https://flagcdn.com/w320/ru.png" alt="Bandera Rusia" class="w-32 h-auto shadow-2xl animate-float transform -rotate-2 rounded-md">
+                </div>
+                <div class="p-8">
+                    <h3 class="text-3xl font-extrabold text-slate-900 mb-3 group-hover:text-sky-600 transition">Ruso</h3>
+                    <p class="text-slate-500 mb-8 leading-relaxed text-lg">
+                        Aprende el alfabeto cirílico y la riqueza de la literatura eslava.
+                    </p>
+                    <!-- ENLACE ACTUALIZADO: ruso.html -->
+                    <a href="ruso.html" class="block w-full text-center bg-sky-600 text-white px-6 py-4 rounded-xl font-bold hover:bg-sky-700 transition shadow-lg shadow-sky-500/30 text-lg">
+                        Empezar
+                    </a>
+                </div>
+            </div>
+
+            <!-- CURSO 5: ALEMÁN (Bandera Alemania) -->
+            <div class="group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-100 overflow-hidden relative hover:-translate-y-2 cursor-pointer">
+                <div class="h-56 bg-yellow-500 relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                    <!-- IMAGEN DE BANDERA -->
+                    <img src="https://flagcdn.com/w320/de.png" alt="Bandera Alemania" class="w-32 h-auto shadow-2xl animate-float transform rotate-1 rounded-md">
+                </div>
+                <div class="p-8">
+                    <h3 class="text-3xl font-extrabold text-slate-900 mb-3 group-hover:text-yellow-600 transition">Alemán</h3>
+                    <p class="text-slate-500 mb-8 leading-relaxed text-lg">
+                        El idioma de la ingeniería y la filosofía. Estructura y lógica en cada palabra.
+                    </p>
+                    <!-- ENLACE ACTUALIZADO: aleman.html -->
+                    <a href="aleman.html" class="block w-full text-center bg-yellow-500 text-white px-6 py-4 rounded-xl font-bold hover:bg-yellow-600 transition shadow-lg shadow-yellow-500/30 text-lg">
+                        Empezar
+                    </a>
+                </div>
+            </div>
+
+            <!-- CURSO 6: ITALIANO (Bandera Italia) -->
+            <div class="group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-100 overflow-hidden relative hover:-translate-y-2 cursor-pointer">
+                <div class="h-56 bg-green-500 relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                    <!-- IMAGEN DE BANDERA -->
+                    <img src="https://flagcdn.com/w320/it.png" alt="Bandera Italia" class="w-32 h-auto shadow-2xl animate-float transform -rotate-1 rounded-md">
+                </div>
+                <div class="p-8">
+                    <h3 class="text-3xl font-extrabold text-slate-900 mb-3 group-hover:text-green-600 transition">Italiano</h3>
+                    <p class="text-slate-500 mb-8 leading-relaxed text-lg">
+                        Música, gastronomía e historia. Aprende a hablar con pasión y gestos.
+                    </p>
+                    <!-- ENLACE ACTUALIZADO: italiano.html -->
+                    <a href="italiano.html" class="block w-full text-center bg-green-500 text-white px-6 py-4 rounded-xl font-bold hover:bg-green-600 transition shadow-lg shadow-green-500/30 text-lg">
+                        Empezar
+                    </a>
+                </div>
+            </div>
+
+             <!-- CURSO 7: CHINO MANDARÍN (Bandera China) -->
+             <div class="group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-100 overflow-hidden relative hover:-translate-y-2 cursor-pointer">
+                <div class="h-56 bg-red-700 relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                    <!-- IMAGEN DE BANDERA -->
+                    <img src="https://flagcdn.com/w320/cn.png" alt="Bandera China" class="w-32 h-auto shadow-2xl animate-float transform rotate-3 rounded-md">
+                </div>
+                <div class="p-8">
+                    <h3 class="text-3xl font-extrabold text-slate-900 mb-3 group-hover:text-red-700 transition">Chino</h3>
+                    <p class="text-slate-500 mb-8 leading-relaxed text-lg">
+                        Un reto milenario. Aprende tonos, caracteres y cultura oriental.
+                    </p>
+                    <!-- ENLACE ACTUALIZADO: chino.html -->
+                    <a href="chino.html" class="block w-full text-center bg-red-700 text-white px-6 py-4 rounded-xl font-bold hover:bg-red-800 transition shadow-lg shadow-red-600/30 text-lg">
+                        Empezar
+                    </a>
+                </div>
+            </div>
+
+            <!-- CURSO 8: PORTUGUÉS (Bandera Portugal y Brasil) -->
+            <div class="group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-100 overflow-hidden relative hover:-translate-y-2 cursor-pointer">
+                <div class="h-56 bg-emerald-500 relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                    <!-- IMAGENES DE BANDERAS -->
+                    <div class="flex gap-4 animate-float">
+                        <img src="https://flagcdn.com/w320/pt.png" alt="Bandera Portugal" class="w-20 h-auto shadow-lg transform -rotate-6 rounded-md">
+                        <img src="https://flagcdn.com/w320/br.png" alt="Bandera Brasil" class="w-20 h-auto shadow-lg transform rotate-6 rounded-md">
+                    </div>
+                </div>
+                <div class="p-8">
+                    <h3 class="text-3xl font-extrabold text-slate-900 mb-3 group-hover:text-emerald-600 transition">Portugués</h3>
+                    <p class="text-slate-500 mb-8 leading-relaxed text-lg">
+                        Ritmo y calidez. Perfecto para viajar y conectar con la cultura lusófona.
+                    </p>
+                    <!-- ENLACE ACTUALIZADO: portugues.html -->
+                    <a href="portugues.html" class="block w-full text-center bg-emerald-500 text-white px-6 py-4 rounded-xl font-bold hover:bg-emerald-600 transition shadow-lg shadow-emerald-500/30 text-lg">
+                        Empezar
+                    </a>
+                </div>
+            </div>
+
+            <!-- CURSO 9: ESPAÑOL (Bandera México) -->
+            <div class="group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-100 overflow-hidden relative hover:-translate-y-2 cursor-pointer">
+                <div class="h-56 bg-orange-500 relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                    <!-- IMAGEN DE BANDERA -->
+                    <img src="https://flagcdn.com/w320/mx.png" alt="Bandera México" class="w-32 h-auto shadow-2xl animate-float transform -rotate-2 rounded-md">
+                </div>
+                <div class="p-8">
+                    <h3 class="text-3xl font-extrabold text-slate-900 mb-3 group-hover:text-orange-600 transition">Español</h3>
+                    <p class="text-slate-500 mb-8 leading-relaxed text-lg">
+                        Cultura, historia y pasión. Aprende el idioma con el acento y la calidez de México.
+                    </p>
+                    <!-- ENLACE ACTUALIZADO: espanol.html -->
+                    <a href="espanol.html" class="block w-full text-center bg-orange-500 text-white px-6 py-4 rounded-xl font-bold hover:bg-orange-600 transition shadow-lg shadow-orange-500/30 text-lg">
+                        Empezar
+                    </a>
+                </div>
+            </div>
+
+            <!-- PRÓXIMAMENTE -->
+             <div class="group bg-slate-50 rounded-[2rem] border-2 border-dashed border-slate-200 flex flex-col items-center justify-center p-8 text-center opacity-70 hover:opacity-100 transition min-h-[350px]">
+                <div class="w-24 h-24 bg-slate-200 rounded-full flex items-center justify-center mb-6 text-slate-400 text-4xl">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-700">Más idiomas pronto</h3>
+                <p class="text-slate-500 mt-2">¿Cuál te gustaría ver aquí?</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-100 py-8 text-center">
+        <p class="text-slate-500 font-medium">© 2025 Language Playing — Aprende con diversión</p>
+        <div class="flex justify-center gap-4 mt-4 text-slate-400">
+            <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat & Retos - Language Playing</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuente Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#E0F2FE',
+                            DEFAULT: '#0EA5E9',
+                            dark: '#0284C7',
+                        },
+                        fire: {
+                            light: '#FED7AA',
+                            DEFAULT: '#F97316', /* Orange-500 */
+                            dark: '#EA580C',   /* Orange-600 */
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fire-flicker': 'flicker 1.5s infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                            '100%': { transform: 'translateY(0px)' },
+                        },
+                        flicker: {
+                            '0%': { opacity: '1', transform: 'scale(1)' },
+                            '100%': { opacity: '0.8', transform: 'scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-200 bg-white/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 py-3">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="bg-brand text-white p-2 rounded-xl">
+                    <i class="fa-solid fa-shapes text-xl"></i>
+                </div>
+                <span class="self-center text-2xl font-extrabold whitespace-nowrap text-slate-800 tracking-tight">Language<span class="text-brand">Playing</span></span>
+            </a>
+            
+            <button data-collapse-toggle="navbar-sticky" type="button" class="md:hidden p-2 text-gray-500 rounded-lg hover:bg-gray-100" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+            
+            <div class="hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li><a href="index.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Inicio</a></li>
+                    <li><a href="cursos.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Cursos</a></li>
+                    <li><a href="juegos.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Juegos</a></li>
+                    <li><a href="comunidad.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Comunidad</a></li>
+                </ul>
+            </div>
+            
+            <div class="hidden md:flex md:order-2 space-x-3">
+                <a href="usuario.html" class="text-white bg-slate-900 hover:bg-slate-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center transition transform hover:scale-105">
+                    <i class="fa-regular fa-user mr-2"></i> Iniciar Sesión
+                </a>
+            </div>
+        </div>
+        
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <ul class="flex flex-col p-4 font-medium">
+                <li><a href="index.html" class="block py-2 px-3 text-brand bg-gray-50 rounded">Inicio</a></li>
+                <li><a href="cursos.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Cursos</a></li>
+                <li><a href="juegos.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Juegos</a></li>
+                <li><a href="comunidad.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Comunidad</a></li>
+                <li class="mt-2 border-t pt-2"><a href="usuario.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded font-bold">👤 Iniciar Sesión</a></li>
+                <li><a href="confgperfil.html" class="block py-2 px-3 text-brand hover:bg-blue-50 rounded font-bold">⚙️ Mi Panel (Demo)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Estilo Energético) -->
+    <section class="pt-32 pb-12 px-4 relative overflow-hidden bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-b-[3rem] shadow-2xl mb-12">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        
+        <!-- Iconos Flotantes -->
+        <div class="absolute top-10 left-10 text-6xl opacity-30 animate-float"><i class="fa-solid fa-fire"></i></div>
+        <div class="absolute bottom-20 right-10 text-6xl opacity-30 animate-float" style="animation-delay: 1s;"><i class="fa-solid fa-comments"></i></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="inline-block px-4 py-1.5 mb-4 text-sm font-bold tracking-wider text-orange-600 uppercase bg-white rounded-full shadow-lg">
+                Competición & Social
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6">Supera tus Límites</h1>
+            <p class="text-xl text-orange-100 max-w-2xl mx-auto">
+                Completa desafíos diarios, chatea con nativos y sube en el ranking semanal. ¡Aprender es más divertido compitiendo!
+            </p>
+        </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 pb-20 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- COLUMNA IZQUIERDA: DESAFÍOS Y LIGA (Gamificación) -->
+        <div class="lg:col-span-2 space-y-8">
+            
+            <!-- PANEL DE RACHA -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border border-orange-100 flex items-center justify-between bg-gradient-to-r from-white to-orange-50">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-fire text-4xl text-orange-500 animate-fire-flicker"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-800">Racha de 5 Días</h2>
+                        <p class="text-slate-500 text-sm">¡Estás on fire! 🔥 Practica hoy para no perderla.</p>
+                    </div>
+                </div>
+                <div class="hidden md:block text-right">
+                    <div class="text-sm font-bold text-orange-600 uppercase tracking-wide mb-1">Próxima Meta</div>
+                    <div class="text-3xl font-extrabold text-slate-800">7 Días</div>
+                </div>
+            </div>
+
+            <!-- DESAFÍOS DIARIOS -->
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-blue-50 w-32 h-32 rounded-bl-[100%] z-0"></div>
+                <div class="relative z-10">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-brand"></i> Desafíos de Hoy
+                        <span class="text-xs font-normal text-slate-400 ml-2 bg-slate-100 px-2 py-1 rounded-full">Se reinicia en 04:32h</span>
+                    </h2>
+
+                    <div class="space-y-4">
+                        <!-- Misión 1 -->
+                        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-200 hover:border-brand transition group cursor-pointer">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-brand shadow-sm">
+                                    <i class="fa-solid fa-book"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-800">Completa 2 Lecciones</h3>
+                                    <div class="w-32 h-2 bg-slate-200 rounded-full mt-2 overflow-hidden">
+                                        <div class="h-full bg-brand w-1/2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block font-bold text-brand">+20 XP</span>
+                                <span class="text-xs text-slate-400">1/2</span>
+                            </div>
+                        </div>
+
+                        <!-- Misión 2 -->
+                        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-200 hover:border-purple-500 transition group cursor-pointer">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-purple-500 shadow-sm">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-800">Gana 50 XP en Juegos</h3>
+                                    <div class="w-32 h-2 bg-slate-200 rounded-full mt-2 overflow-hidden">
+                                        <div class="h-full bg-purple-500 w-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <button class="bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-lg hover:bg-purple-600 transition">Reclamar</button>
+                            </div>
+                        </div>
+
+                        <!-- Misión 3 -->
+                        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-200 hover:border-green-500 transition group cursor-pointer">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-green-500 shadow-sm">
+                                    <i class="fa-solid fa-microphone"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-800">Envía un Audio en el Chat</h3>
+                                    <div class="w-32 h-2 bg-slate-200 rounded-full mt-2 overflow-hidden">
+                                        <div class="h-full bg-green-500 w-0"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block font-bold text-green-500">+50 XP</span>
+                                <span class="text-xs text-slate-400">0/1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIGA SEMANAL (Ranking) -->
+            <div class="bg-slate-900 text-white p-8 rounded-[2rem] shadow-xl relative overflow-hidden">
+                <div class="flex justify-between items-center mb-8 relative z-10">
+                    <h2 class="text-2xl font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-yellow-400"></i> Liga Diamante
+                    </h2>
+                    <span class="text-sm text-slate-400">Termina en 2 días</span>
+                </div>
+
+                <!-- Podio Visual -->
+                <div class="flex items-end justify-center gap-4 mb-8 relative z-10">
+                    <!-- 2do Lugar -->
+                    <div class="flex flex-col items-center">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-16 h-16 rounded-full border-4 border-slate-400 bg-slate-700 mb-2">
+                        <div class="h-24 w-20 bg-slate-700 rounded-t-lg flex flex-col justify-end items-center pb-2">
+                            <span class="font-bold text-2xl">2</span>
+                            <span class="text-xs text-slate-400">Felix</span>
+                        </div>
+                    </div>
+                    <!-- 1er Lugar -->
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-crown text-yellow-400 text-2xl mb-1 animate-bounce-gentle"></i>
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Ana" class="w-20 h-20 rounded-full border-4 border-yellow-400 bg-yellow-600 mb-2">
+                        <div class="h-32 w-24 bg-gradient-to-t from-yellow-600 to-yellow-400 rounded-t-lg flex flex-col justify-end items-center pb-2 shadow-lg shadow-yellow-500/20">
+                            <span class="font-bold text-3xl">1</span>
+                            <span class="text-xs text-yellow-900 font-bold">Ana</span>
+                        </div>
+                    </div>
+                    <!-- 3er Lugar -->
+                    <div class="flex flex-col items-center">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" class="w-16 h-16 rounded-full border-4 border-orange-700 bg-orange-900 mb-2">
+                        <div class="h-20 w-20 bg-orange-800 rounded-t-lg flex flex-col justify-end items-center pb-2">
+                            <span class="font-bold text-2xl">3</span>
+                            <span class="text-xs text-orange-200">John</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tu posición -->
+                <div class="bg-slate-800 p-4 rounded-xl flex items-center justify-between border border-slate-700">
+                    <div class="flex items-center gap-4">
+                        <span class="font-bold text-slate-400 w-6">12</span>
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Tu" class="w-10 h-10 rounded-full bg-slate-600">
+                        <span class="font-bold">Tú</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="block font-bold text-brand-light">850 XP</span>
+                        <span class="text-xs text-red-400"><i class="fa-solid fa-arrow-down"></i> Zona de descenso</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- COLUMNA DERECHA: CHATS Y DINÁMICAS -->
+        <div class="space-y-8">
+            
+            <!-- SALAS DE CHAT -->
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-comments text-teal-500"></i> Salas de Chat en Vivo
+                </h3>
+                
+                <div class="space-y-3">
+                    <!-- Sala 1 -->
+                    <div onclick="joinChat('Inglés General')" class="group cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-blue-50 hover:border-blue-200 transition flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-xl">🇺🇸</div>
+                            <div>
+                                <div class="font-bold text-sm text-slate-700 group-hover:text-blue-600">Inglés General</div>
+                                <div class="text-xs text-green-500 flex items-center gap-1"><div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div> 128 en línea</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-blue-400"></i>
+                    </div>
+
+                    <!-- Sala 2 -->
+                    <div onclick="joinChat('Café Francés')" class="group cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-indigo-50 hover:border-indigo-200 transition flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-xl">🇫🇷</div>
+                            <div>
+                                <div class="font-bold text-sm text-slate-700 group-hover:text-indigo-600">Café Francés</div>
+                                <div class="text-xs text-green-500 flex items-center gap-1"><div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div> 45 en línea</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-indigo-400"></i>
+                    </div>
+
+                    <!-- Sala 3 -->
+                    <div onclick="joinChat('Japonés - Anime')" class="group cursor-pointer p-3 rounded-xl border border-slate-100 hover:bg-red-50 hover:border-red-200 transition flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-xl">🇯🇵</div>
+                            <div>
+                                <div class="font-bold text-sm text-slate-700 group-hover:text-red-600">Japonés - Anime</div>
+                                <div class="text-xs text-green-500 flex items-center gap-1"><div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div> 82 en línea</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-red-400"></i>
+                    </div>
+                </div>
+                
+                <button class="w-full mt-4 border border-slate-200 text-slate-500 font-bold py-2 rounded-xl hover:bg-slate-50 text-sm transition">Ver todas las salas</button>
+            </div>
+
+            <!-- DINÁMICAS RÁPIDAS -->
+            <div class="bg-gradient-to-br from-purple-500 to-pink-500 p-6 rounded-[2rem] text-white shadow-lg">
+                <h3 class="font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles"></i> Dinámicas Flash</h3>
+                
+                <div class="space-y-4">
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl hover:bg-white/20 transition cursor-pointer">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-sm">Palabra del Día</span>
+                            <span class="bg-white/20 text-[10px] px-2 py-0.5 rounded">Ruso</span>
+                        </div>
+                        <p class="text-xs text-white/80 mb-2">Usa "Спасибо" en una frase creativa.</p>
+                        <button class="w-full bg-white text-purple-600 text-xs font-bold py-1.5 rounded-lg">Participar</button>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl hover:bg-white/20 transition cursor-pointer">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-sm">Duelo de Pronunciación</span>
+                        </div>
+                        <p class="text-xs text-white/80 mb-2">Reto: Trabalenguas en Italiano.</p>
+                        <button class="w-full bg-white text-pink-600 text-xs font-bold py-1.5 rounded-lg">Grabar Audio</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-100 py-8 text-center">
+        <p class="text-slate-500 font-medium">© 2025 Language Playing — Aprende con diversión</p>
+    </footer>
+
+    <!-- Script Simulado para Unirse al Chat -->
+    <script>
+        function joinChat(roomName) {
+            let timerInterval;
+            Swal.fire({
+                title: `Entrando a ${roomName}...`,
+                html: 'Conectando con el servidor de chat.',
+                timer: 1500,
+                timerProgressBar: true,
+                didOpen: () => {
+                    Swal.showLoading();
+                },
+                willClose: () => {
+                    clearInterval(timerInterval);
+                }
+            }).then((result) => {
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Conectado!',
+                    text: 'Ahora puedes chatear con otros estudiantes.',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                // Aquí iría la lógica real para abrir el chat
+            });
+        }
+    </script>
+
+</body>
+</html>

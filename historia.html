@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia - Language Playing</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuente Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#E0F2FE',
+                            DEFAULT: '#0EA5E9',
+                            dark: '#0284C7',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- NAV -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-200 bg-white/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 py-3">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="bg-brand text-white p-2 rounded-xl">
+                    <i class="fa-solid fa-shapes text-xl"></i>
+                </div>
+                <span class="self-center text-2xl font-extrabold whitespace-nowrap text-slate-800 tracking-tight">Language<span class="text-brand">Playing</span></span>
+            </a>
+            
+            <button data-collapse-toggle="navbar-sticky" type="button" class="md:hidden p-2 text-gray-500 rounded-lg hover:bg-gray-100" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+            
+            <div class="hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li><a href="index.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Inicio</a></li>
+                    <li><a href="quienessomos.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Quiénes somos</a></li>
+                    <li><a href="historia.html" class="block py-2 px-3 text-brand font-bold" aria-current="page">Historia</a></li>
+                    <li><a href="opiniones.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Opiniones</a></li>
+                </ul>
+            </div>
+            
+            <div class="hidden md:flex md:order-2">
+                <a href="perfil.html" class="text-white bg-slate-900 hover:bg-slate-800 font-medium rounded-full text-sm px-5 py-2.5 transition transform hover:scale-105">
+                    <i class="fa-regular fa-user mr-2"></i> Mi Perfil
+                </a>
+            </div>
+        </div>
+        
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <ul class="flex flex-col p-4 font-medium">
+                <li><a href="index.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Inicio</a></li>
+                <li><a href="quienessomos.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Quiénes somos</a></li>
+                <li><a href="historia.html" class="block py-2 px-3 text-brand bg-blue-50 rounded">Historia</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HEADER / INTRODUCCIÓN -->
+    <section class="pt-32 pb-16 px-4 relative overflow-hidden">
+        <!-- Fondos animados -->
+        <div class="absolute top-20 left-10 w-64 h-64 bg-teal-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-20 right-10 w-64 h-64 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="text-teal-500 font-bold tracking-wider uppercase text-sm mb-2 block">El Origen</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 leading-tight">
+                Cómo nació <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-blue-600">nuestra idea.</span>
+            </h1>
+            <p class="text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                Todo comenzó con una pregunta simple: ¿Por qué aprender un idioma tiene que ser aburrido? Así iniciamos nuestro viaje.
+            </p>
+            <div class="mt-8">
+                <i class="fa-solid fa-arrow-down text-slate-300 text-2xl animate-bounce-slow"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- LÍNEA DE TIEMPO (TIMELINE) -->
+    <section class="py-10 px-4 mb-20">
+        <div class="max-w-4xl mx-auto relative">
+            
+            <!-- Línea vertical central -->
+            <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-blue-200 via-purple-200 to-transparent rounded-full hidden md:block"></div>
+
+            <!-- EVENTO 1: Enero-Feb (Análisis) -->
+            <div class="flex flex-col md:flex-row items-center justify-between mb-16 relative group">
+                <!-- Fecha (Izquierda en Desktop) -->
+                <div class="md:w-5/12 text-center md:text-right px-4 mb-4 md:mb-0">
+                    <div class="inline-block bg-blue-100 text-blue-600 font-bold px-4 py-1 rounded-full text-sm mb-2">Enero - Febrero</div>
+                    <h3 class="text-2xl font-bold text-slate-800">La Semilla</h3>
+                    <p class="text-slate-500 mt-2">
+                        Realizamos entrevistas y cuestionarios para entender las frustraciones reales de los estudiantes. Definimos el concepto.
+                    </p>
+                </div>
+                <!-- Punto central -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-blue-500 rounded-full border-4 border-white shadow-lg z-10 hidden md:block group-hover:scale-125 transition"></div>
+                <!-- Icono/Imagen (Derecha en Desktop) -->
+                <div class="md:w-5/12 px-4 flex justify-center md:justify-start">
+                    <div class="w-full md:w-3/4 bg-white p-4 rounded-2xl shadow-lg border border-slate-100 transform transition hover:-translate-y-2">
+                        <i class="fa-solid fa-magnifying-glass-chart text-4xl text-blue-400 mb-2"></i>
+                        <div class="font-bold text-slate-700">Análisis y Diseño</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EVENTO 2: Marzo (UX/UI) -->
+            <div class="flex flex-col md:flex-row-reverse items-center justify-between mb-16 relative group">
+                <!-- Contenido (Derecha visualmente) -->
+                <div class="md:w-5/12 text-center md:text-left px-4 mb-4 md:mb-0">
+                    <div class="inline-block bg-purple-100 text-purple-600 font-bold px-4 py-1 rounded-full text-sm mb-2">Marzo</div>
+                    <h3 class="text-2xl font-bold text-slate-800">Dando Forma</h3>
+                    <p class="text-slate-500 mt-2">
+                        Diseñamos la experiencia (UX/UI). Queríamos colores vibrantes, tarjetas amigables y una interfaz que no pareciera tarea.
+                    </p>
+                </div>
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-purple-500 rounded-full border-4 border-white shadow-lg z-10 hidden md:block group-hover:scale-125 transition"></div>
+                <div class="md:w-5/12 px-4 flex justify-center md:justify-end">
+                    <div class="w-full md:w-3/4 bg-white p-4 rounded-2xl shadow-lg border border-slate-100 transform transition hover:-translate-y-2">
+                        <i class="fa-solid fa-pencil-ruler text-4xl text-purple-400 mb-2"></i>
+                        <div class="font-bold text-slate-700">Diseño UX/UI</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EVENTO 3: Abril-Mayo (Desarrollo) -->
+            <div class="flex flex-col md:flex-row items-center justify-between mb-16 relative group">
+                <div class="md:w-5/12 text-center md:text-right px-4 mb-4 md:mb-0">
+                    <div class="inline-block bg-teal-100 text-teal-600 font-bold px-4 py-1 rounded-full text-sm mb-2">Abril - Mayo</div>
+                    <h3 class="text-2xl font-bold text-slate-800">Construcción</h3>
+                    <p class="text-slate-500 mt-2">
+                        Fase intensa de código. Creamos los módulos de aprendizaje, el sistema de puntos y dimos vida a los primeros juegos.
+                    </p>
+                </div>
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-teal-500 rounded-full border-4 border-white shadow-lg z-10 hidden md:block group-hover:scale-125 transition"></div>
+                <div class="md:w-5/12 px-4 flex justify-center md:justify-start">
+                    <div class="w-full md:w-3/4 bg-white p-4 rounded-2xl shadow-lg border border-slate-100 transform transition hover:-translate-y-2">
+                        <i class="fa-solid fa-code text-4xl text-teal-400 mb-2"></i>
+                        <div class="font-bold text-slate-700">Desarrollo Técnico</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EVENTO 4: Julio (Lanzamiento) -->
+            <div class="flex flex-col md:flex-row-reverse items-center justify-between mb-16 relative group">
+                <div class="md:w-5/12 text-center md:text-left px-4 mb-4 md:mb-0">
+                    <div class="inline-block bg-orange-100 text-orange-600 font-bold px-4 py-1 rounded-full text-sm mb-2">Julio</div>
+                    <h3 class="text-2xl font-bold text-slate-800">¡Hola Mundo!</h3>
+                    <p class="text-slate-500 mt-2">
+                        Lanzamiento del piloto. Los primeros usuarios (ustedes) comenzaron a probar la plataforma y a conocer a Med.
+                    </p>
+                </div>
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-orange-500 rounded-full border-4 border-white shadow-lg z-10 hidden md:block group-hover:scale-125 transition"></div>
+                <div class="md:w-5/12 px-4 flex justify-center md:justify-end">
+                    <div class="w-full md:w-3/4 bg-white p-4 rounded-2xl shadow-lg border border-slate-100 transform transition hover:-translate-y-2">
+                        <i class="fa-solid fa-rocket text-4xl text-orange-400 mb-2"></i>
+                        <div class="font-bold text-slate-700">Lanzamiento Piloto</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EVENTO 5: Actualidad (Expansión) -->
+             <div class="flex flex-col md:flex-row items-center justify-between relative group">
+                <div class="md:w-5/12 text-center md:text-right px-4 mb-4 md:mb-0">
+                    <div class="inline-block bg-pink-100 text-pink-600 font-bold px-4 py-1 rounded-full text-sm mb-2">Octubre - Diciembre</div>
+                    <h3 class="text-2xl font-bold text-slate-800">El Futuro</h3>
+                    <p class="text-slate-500 mt-2">
+                        Expansión de contenido, nuevos idiomas y mejoras basadas en su retroalimentación. ¡Esto apenas comienza!
+                    </p>
+                </div>
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-pink-500 rounded-full border-4 border-white shadow-lg z-10 hidden md:block group-hover:scale-125 transition"></div>
+                <div class="md:w-5/12 px-4 flex justify-center md:justify-start">
+                    <div class="w-full md:w-3/4 bg-gradient-to-br from-pink-500 to-red-500 p-4 rounded-2xl shadow-xl transform transition hover:-translate-y-2 text-white">
+                        <i class="fa-solid fa-globe text-4xl text-white/80 mb-2"></i>
+                        <div class="font-bold">Expansión Global</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="bg-slate-900 text-white py-16 text-center rounded-t-[3rem] mx-2 md:mx-4">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Sé parte de nuestra historia</h2>
+        <p class="text-slate-400 max-w-xl mx-auto mb-8 text-lg">
+            Tu aprendizaje es el siguiente capítulo. Únete hoy y comienza a escribir tu propia historia de éxito.
+        </p>
+        <a href="cursos.html" class="inline-block bg-brand hover:bg-brand-dark text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-blue-500/50 transition transform hover:scale-105">
+            Empezar Ahora
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-100 py-8 text-center mt-0">
+        <p class="text-slate-500 font-medium">© 2025 Language Playing — Aprende con diversión</p>
+        <div class="flex justify-center gap-4 mt-4 text-slate-400">
+            <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+    </footer>
+
+</body>
+</html>

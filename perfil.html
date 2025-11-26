@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso y Cursos - Language Playing</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuente Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- SweetAlert2 (Para alertas bonitas) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#E0F2FE',
+                            DEFAULT: '#0EA5E9',
+                            dark: '#0284C7',
+                        },
+                        paypal: {
+                            gold: '#FFC439',
+                            blue: '#003087'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                            '100%': { transform: 'translateY(0px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Efecto Cristal */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Ocultar secciones dinámicamente */
+        .hidden-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .visible-section {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.5s ease-forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- NAV -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-200 bg-white/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 py-3">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="bg-brand text-white p-2 rounded-xl">
+                    <i class="fa-solid fa-shapes text-xl"></i>
+                </div>
+                <span class="self-center text-2xl font-extrabold whitespace-nowrap text-slate-800 tracking-tight">Language<span class="text-brand">Playing</span></span>
+            </a>
+            
+            <button data-collapse-toggle="navbar-sticky" type="button" class="md:hidden p-2 text-gray-500 rounded-lg hover:bg-gray-100" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+            
+            <div class="hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li><a href="index.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Inicio</a></li>
+                    <li><a href="quienes.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Quiénes somos</a></li>
+                    <li><a href="historia.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Historia</a></li>
+                    <li><a href="opiniones.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Opiniones</a></li>
+                </ul>
+            </div>
+            
+             <div class="hidden md:flex md:order-2">
+                 <!-- Botón activo en esta página -->
+                <a href="usuario.html" class="text-white bg-brand hover:bg-brand-dark font-medium rounded-full text-sm px-5 py-2.5 transition transform hover:scale-105 shadow-lg shadow-blue-500/30">
+                    <i class="fa-regular fa-user mr-2"></i> Mi Perfil
+                </a>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <ul class="flex flex-col p-4 font-medium">
+                <li><a href="index.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Inicio</a></li>
+                <li><a href="quienes.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Quiénes somos</a></li>
+                <li><a href="usuario.html" class="block py-2 px-3 text-brand bg-blue-50 rounded">Mi Perfil</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL (Gestión de Vistas) -->
+    <div class="pt-24 min-h-screen relative">
+        
+        <!-- Decoración de fondo -->
+        <div class="absolute top-20 left-0 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob z-0"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-light rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000 z-0"></div>
+
+        <!-- VISTA 1: LOGIN / REGISTRO -->
+        <div id="auth-view" class="visible-section container mx-auto px-4 py-8 relative z-10">
+            <div class="flex flex-col lg:flex-row bg-white rounded-[2.5rem] shadow-2xl overflow-hidden max-w-5xl mx-auto border border-slate-100">
+                
+                <!-- Lado Izquierdo (Imagen/Bienvenida) -->
+                <div class="lg:w-1/2 bg-gradient-to-br from-brand to-purple-600 p-12 text-white flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-white opacity-10 rounded-full blur-2xl"></div>
+                    <div class="absolute bottom-0 left-0 w-40 h-40 bg-purple-900 opacity-20 rounded-full blur-2xl"></div>
+                    
+                    <div>
+                        <h2 class="text-4xl font-extrabold mb-4">Bienvenido de nuevo</h2>
+                        <p class="text-blue-100 text-lg">Inicia sesión para continuar con tus cursos o crea una cuenta para empezar a jugar aprendiendo.</p>
+                    </div>
+
+                    <div class="flex justify-center my-8">
+                        <div class="w-48 h-48 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border-4 border-white/30 animate-float shadow-lg">
+                            <i class="fa-solid fa-graduation-cap text-8xl text-white"></i>
+                        </div>
+                    </div>
+
+                    <div class="text-center text-sm text-blue-100">
+                        ¿Problemas para entrar? <a href="#" class="underline hover:text-white">Contacta a soporte</a>
+                    </div>
+                </div>
+
+                <!-- Lado Derecho (Formulario) -->
+                <div class="lg:w-1/2 p-8 md:p-12 bg-white">
+                    
+                    <!-- Switch Login/Registro -->
+                    <div class="flex bg-slate-100 p-1 rounded-xl mb-8">
+                        <button onclick="toggleTab('login')" id="btn-login" class="flex-1 py-2 rounded-lg text-sm font-bold bg-white shadow text-brand transition-all">Iniciar Sesión</button>
+                        <button onclick="toggleTab('register')" id="btn-register" class="flex-1 py-2 rounded-lg text-sm font-bold text-slate-500 hover:text-slate-700 transition-all">Registrarse</button>
+                    </div>
+
+                    <!-- FORMULARIO LOGIN -->
+                    <form id="form-login" class="space-y-5" onsubmit="event.preventDefault(); handleLogin();">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Correo Electrónico</label>
+                            <div class="relative">
+                                <i class="fa-regular fa-envelope absolute left-4 top-3.5 text-slate-400"></i>
+                                <input type="email" placeholder="ejemplo@correo.com" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Contraseña</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-lock absolute left-4 top-3.5 text-slate-400"></i>
+                                <input type="password" placeholder="••••••••" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition" required>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-brand focus:ring-brand">
+                                <span class="text-slate-500">Recordarme</span>
+                            </label>
+                            <a href="#" class="text-brand font-bold hover:underline">¿Olvidaste tu contraseña?</a>
+                        </div>
+                        <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-3.5 rounded-xl shadow-lg hover:shadow-blue-500/30 transition transform hover:-translate-y-1">
+                            Entrar Ahora
+                        </button>
+                    </form>
+
+                    <!-- FORMULARIO REGISTRO (Oculto por defecto) -->
+                    <form id="form-register" class="space-y-4 hidden" onsubmit="event.preventDefault(); handleLogin();">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Nombre</label>
+                                <input type="text" placeholder="Juan" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Apellido</label>
+                                <input type="text" placeholder="Pérez" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand outline-none transition">
+                            </div>
+                        </div>
+
+                        <!-- NUEVOS CAMPOS: Dirección y Teléfono -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Dirección</label>
+                            <input type="text" placeholder="Calle Principal #123, Col. Centro" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand outline-none transition">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Teléfono</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-phone absolute left-4 top-3.5 text-slate-400"></i>
+                                <input type="tel" placeholder="55 1234 5678" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-brand outline-none transition">
+                            </div>
+                        </div>
+
+                        <!-- Selección de Rol -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Soy...</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="role" class="peer sr-only" checked>
+                                    <div class="border-2 border-slate-200 peer-checked:border-brand peer-checked:bg-blue-50 rounded-xl p-3 text-center transition">
+                                        <i class="fa-solid fa-user-graduate mb-1 text-slate-400 peer-checked:text-brand"></i>
+                                        <div class="text-sm font-bold text-slate-600 peer-checked:text-brand">Estudiante</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="role" class="peer sr-only">
+                                    <div class="border-2 border-slate-200 peer-checked:border-purple-500 peer-checked:bg-purple-50 rounded-xl p-3 text-center transition">
+                                        <i class="fa-solid fa-chalkboard-user mb-1 text-slate-400 peer-checked:text-purple-500"></i>
+                                        <div class="text-sm font-bold text-slate-600 peer-checked:text-purple-500">Profesor</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Correo</label>
+                            <input type="email" placeholder="correo@ejemplo.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand outline-none transition">
+                        </div>
+                         <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Contraseña</label>
+                            <input type="password" placeholder="Crea una contraseña segura" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand outline-none transition">
+                        </div>
+                        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-1">
+                            Crear Cuenta
+                        </button>
+                    </form>
+
+                    <!-- Social Login -->
+                    <div class="mt-8">
+                        <div class="relative flex py-5 items-center">
+                            <div class="flex-grow border-t border-slate-200"></div>
+                            <span class="flex-shrink-0 mx-4 text-slate-400 text-xs uppercase font-bold">O continúa con</span>
+                            <div class="flex-grow border-t border-slate-200"></div>
+                        </div>
+                        <div class="flex justify-center gap-4">
+                            <!-- Botón Google con función onclick -->
+                            <button onclick="handleSocialLogin('google')" class="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-50 transition transform hover:scale-110 focus:ring-2 focus:ring-offset-2 focus:ring-slate-200">
+                                <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-6 h-6" alt="Google">
+                            </button>
+                            <!-- Botón Facebook con función onclick -->
+                            <button onclick="handleSocialLogin('facebook')" class="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-50 transition transform hover:scale-110 focus:ring-2 focus:ring-offset-2 focus:ring-blue-600">
+                                <i class="fa-brands fa-facebook text-blue-600 text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA 2: DASHBOARD / SELECCIÓN DE CURSO (Oculto inicialmente) -->
+        <div id="dashboard-view" class="hidden-section container mx-auto px-4 pb-20">
+            <!-- Header Usuario -->
+            <div class="flex flex-col md:flex-row items-center justify-between mb-10 bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center border-2 border-brand">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Teacher1" alt="Avatar" class="w-14 h-14 rounded-full">
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">Hola, Profesor Juan 👋</h2>
+                        <p class="text-slate-500">Selecciona un curso para comenzar a enseñar.</p>
+                    </div>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <button onclick="logout()" class="text-red-500 font-bold hover:bg-red-50 px-4 py-2 rounded-lg transition">
+                        <i class="fa-solid fa-right-from-bracket mr-2"></i> Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 mb-6 border-l-4 border-brand pl-3">Cursos Disponibles</h3>
+
+            <!-- Grid de Cursos (Shop) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Curso 1 -->
+                <div class="group bg-white rounded-[2rem] shadow-md hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden relative">
+                    <div class="h-40 bg-blue-500 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition"></div>
+                        <i class="fa-solid fa-earth-americas text-white/30 text-9xl absolute -bottom-4 -right-4 transform rotate-12"></i>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-blue-600 font-extrabold px-3 py-1 rounded-lg text-sm shadow-sm">Nivel Básico</div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute -top-8 left-6 w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg">
+                            <span class="text-4xl">🇺🇸</span>
+                        </div>
+                        <div class="mt-8">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-2">Inglés Completo</h3>
+                            <p class="text-slate-500 text-sm mb-4">Domina la gramática y conversación desde cero. Incluye certificación.</p>
+                            
+                            <div class="flex items-center justify-between mt-6 pt-6 border-t border-slate-100">
+                                <div class="text-2xl font-extrabold text-slate-800">$200 <span class="text-xs font-normal text-slate-400">/ único</span></div>
+                                <button onclick="openPaymentModal('Inglés Completo', 200)" class="bg-slate-900 hover:bg-brand text-white px-6 py-2.5 rounded-xl font-bold transition shadow-lg shadow-blue-500/20 flex items-center gap-2">
+                                    Comprar <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curso 2 -->
+                <div class="group bg-white rounded-[2rem] shadow-md hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden relative">
+                    <div class="h-40 bg-purple-500 relative overflow-hidden">
+                        <i class="fa-solid fa-wine-glass text-white/30 text-9xl absolute -bottom-4 -right-4 transform rotate-12"></i>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-purple-600 font-extrabold px-3 py-1 rounded-lg text-sm shadow-sm">Nivel Intermedio</div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute -top-8 left-6 w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg">
+                            <span class="text-4xl">🇫🇷</span>
+                        </div>
+                        <div class="mt-8">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-2">Francés Intensivo</h3>
+                            <p class="text-slate-500 text-sm mb-4">El idioma del amor explicado fácil. Pronunciación y cultura.</p>
+                            
+                            <div class="flex items-center justify-between mt-6 pt-6 border-t border-slate-100">
+                                <div class="text-2xl font-extrabold text-slate-800">$200 <span class="text-xs font-normal text-slate-400">/ único</span></div>
+                                <button onclick="openPaymentModal('Francés Intensivo', 200)" class="bg-slate-900 hover:bg-purple-500 text-white px-6 py-2.5 rounded-xl font-bold transition shadow-lg shadow-purple-500/20 flex items-center gap-2">
+                                    Comprar <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curso 3 -->
+                <div class="group bg-white rounded-[2rem] shadow-md hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden relative">
+                    <div class="h-40 bg-red-500 relative overflow-hidden">
+                        <i class="fa-solid fa-torii-gate text-white/30 text-9xl absolute -bottom-4 -right-4 transform rotate-12"></i>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-red-600 font-extrabold px-3 py-1 rounded-lg text-sm shadow-sm">Nivel Difícil</div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute -top-8 left-6 w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg">
+                            <span class="text-4xl">🇯🇵</span>
+                        </div>
+                        <div class="mt-8">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-2">Japonés desde Cero</h3>
+                            <p class="text-slate-500 text-sm mb-4">Aprende Hiragana, Katakana y Kanji básicos. Método visual.</p>
+                            
+                            <div class="flex items-center justify-between mt-6 pt-6 border-t border-slate-100">
+                                <div class="text-2xl font-extrabold text-slate-800">$200 <span class="text-xs font-normal text-slate-400">/ único</span></div>
+                                <button onclick="openPaymentModal('Japonés desde Cero', 200)" class="bg-slate-900 hover:bg-red-500 text-white px-6 py-2.5 rounded-xl font-bold transition shadow-lg shadow-red-500/20 flex items-center gap-2">
+                                    Comprar <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PAGO (TERMINAL PAYPAL) -->
+    <div id="payment-modal" class="fixed inset-0 z-[60] hidden">
+        <!-- Overlay oscuro -->
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closePaymentModal()"></div>
+        
+        <!-- Modal Card -->
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden animate-float">
+            <!-- Header Modal -->
+            <div class="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                <div class="font-bold text-slate-700 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-green-500"></i> Pago Seguro
+                </div>
+                <button onclick="closePaymentModal()" class="text-slate-400 hover:text-slate-600 transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Body Modal -->
+            <div class="p-8">
+                <div class="text-center mb-6">
+                    <div class="text-slate-500 text-sm uppercase tracking-wider font-bold mb-1">Total a Pagar</div>
+                    <div class="text-5xl font-extrabold text-slate-900 mb-2">$200.00</div>
+                    <div class="text-brand font-medium bg-blue-50 inline-block px-3 py-1 rounded-lg" id="modal-course-name">Curso de Inglés</div>
+                </div>
+
+                <!-- Botones PayPal Simulados (Visualmente idénticos) -->
+                <div class="space-y-3">
+                    <!-- Botón Amarillo PayPal -->
+                    <button onclick="processPayPal()" class="w-full bg-[#FFC439] hover:brightness-95 h-12 rounded-full flex items-center justify-center transition shadow-sm relative group overflow-hidden">
+                        <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                        <!-- Logo PayPal SVG -->
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-6">
+                    </button>
+                    
+                    <!-- Botón Negro Tarjeta -->
+                    <button onclick="processPayPal()" class="w-full bg-[#2C2E2F] hover:bg-black h-12 rounded-full flex items-center justify-center text-white font-bold gap-2 transition shadow-sm">
+                        <i class="fa-regular fa-credit-card"></i> Tarjeta de Débito/Crédito
+                    </button>
+                </div>
+
+                <div class="mt-6 text-center text-xs text-slate-400">
+                    <i class="fa-solid fa-lock"></i> Transacción cifrada de extremo a extremo.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Lógica de Tabs Login/Registro
+        function toggleTab(tab) {
+            const loginForm = document.getElementById('form-login');
+            const registerForm = document.getElementById('form-register');
+            const btnLogin = document.getElementById('btn-login');
+            const btnRegister = document.getElementById('btn-register');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                
+                btnLogin.classList.add('bg-white', 'shadow', 'text-brand');
+                btnLogin.classList.remove('text-slate-500');
+                
+                btnRegister.classList.remove('bg-white', 'shadow', 'text-brand');
+                btnRegister.classList.add('text-slate-500');
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                
+                btnRegister.classList.add('bg-white', 'shadow', 'text-brand');
+                btnRegister.classList.remove('text-slate-500');
+                
+                btnLogin.classList.remove('bg-white', 'shadow', 'text-brand');
+                btnLogin.classList.add('text-slate-500');
+            }
+        }
+
+        // Nueva función para simular Login Social (Google/Facebook)
+        function handleSocialLogin(provider) {
+            let providerName = provider === 'google' ? 'Google' : 'Facebook';
+            let iconHtml = provider === 'google' 
+                ? '<img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-16 h-16 mx-auto mb-4">' 
+                : '<i class="fa-brands fa-facebook text-blue-600 text-6xl mb-4"></i>';
+
+            Swal.fire({
+                title: `Conectando con ${providerName}`,
+                html: `${iconHtml}<p class="text-slate-500">Autenticando credenciales...</p>`,
+                showConfirmButton: false,
+                timer: 2000, // Simula 2 segundos de carga
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            }).then(() => {
+                // Una vez "autenticado", ejecutamos el login normal
+                handleLogin(true); // Pasamos true para indicar que viene de social
+            });
+        }
+
+        // Simular Inicio de Sesión
+        function handleLogin(isSocial = false) {
+            // Si NO es social, mostramos el loading en el botón (comportamiento anterior)
+            if (!isSocial) {
+                const btn = document.activeElement; // Botón presionado
+                // Verificamos si el elemento activo es un botón para evitar errores
+                if(btn && btn.tagName === 'BUTTON') {
+                     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Cargando...';
+                }
+            }
+            
+            // Tiempo de espera simulado (si es social ya esperamos en el Swal, así que aquí es rápido)
+            const delay = isSocial ? 500 : 1500;
+
+            setTimeout(() => {
+                // Ocultar login, mostrar dashboard
+                const authView = document.getElementById('auth-view');
+                authView.classList.remove('visible-section');
+                authView.classList.add('hidden-section');
+                
+                setTimeout(() => {
+                    authView.style.display = 'none';
+                    const dashboard = document.getElementById('dashboard-view');
+                    dashboard.style.display = 'block';
+                    // Pequeño delay para permitir que el display block surta efecto antes de la opacidad
+                    setTimeout(() => {
+                        dashboard.classList.remove('hidden-section');
+                        dashboard.classList.add('visible-section');
+                    }, 50);
+                }, 500);
+
+                // Solo mostramos la alerta de bienvenida si no venimos del Social Login (porque el social ya tuvo su propia alerta)
+                // O podemos mostrar una bienvenida genérica
+                if (!isSocial) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: '¡Bienvenido!',
+                        text: 'Has iniciado sesión correctamente.',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                } else {
+                     const Toast = Swal.mixin({
+                        toast: true,
+                        position: "top-end",
+                        showConfirmButton: false,
+                        timer: 3000,
+                        timerProgressBar: true,
+                        didOpen: (toast) => {
+                            toast.onmouseenter = Swal.stopTimer;
+                            toast.onmouseleave = Swal.resumeTimer;
+                        }
+                    });
+                    Toast.fire({
+                        icon: "success",
+                        title: "Sesión iniciada correctamente"
+                    });
+                }
+            }, delay);
+        }
+
+        // Logout
+        function logout() {
+            location.reload(); // Recarga simple para volver al estado inicial
+        }
+
+        // Modal de Pago
+        function openPaymentModal(courseName, price) {
+            document.getElementById('modal-course-name').innerText = courseName;
+            const modal = document.getElementById('payment-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.add('hidden');
+        }
+
+        // Simulación Proceso PayPal
+        function processPayPal() {
+            // Cerrar el modal de selección visual
+            closePaymentModal();
+
+            // Simular ventana emergente de PayPal (Loading)
+            let timerInterval;
+            Swal.fire({
+                title: 'Conectando con PayPal...',
+                html: 'Procesando pago seguro.',
+                timer: 2000,
+                timerProgressBar: true,
+                didOpen: () => {
+                    Swal.showLoading();
+                },
+                willClose: () => {
+                    clearInterval(timerInterval);
+                }
+            }).then((result) => {
+                // Pago Exitoso
+                Swal.fire({
+                    title: '¡Pago Exitoso!',
+                    text: 'Has adquirido el curso correctamente. Te hemos enviado el recibo a tu correo.',
+                    icon: 'success',
+                    confirmButtonText: 'Ir a mis cursos',
+                    confirmButtonColor: '#0EA5E9'
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>

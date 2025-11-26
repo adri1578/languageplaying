@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunidad - Language Playing</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuente Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#E0F2FE',
+                            DEFAULT: '#0EA5E9',
+                            dark: '#0284C7',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                            '100%': { transform: 'translateY(0px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-200 bg-white/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 py-3">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="bg-brand text-white p-2 rounded-xl">
+                    <i class="fa-solid fa-shapes text-xl"></i>
+                </div>
+                <span class="self-center text-2xl font-extrabold whitespace-nowrap text-slate-800 tracking-tight">Language<span class="text-brand">Playing</span></span>
+            </a>
+            
+            <button data-collapse-toggle="navbar-sticky" type="button" class="md:hidden p-2 text-gray-500 rounded-lg hover:bg-gray-100" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+            
+            <div class="hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li><a href="index.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Inicio</a></li>
+                    <li><a href="cursos.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Cursos</a></li>
+                    <li><a href="juegos.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Juegos</a></li>
+                    <li><a href="comunidad.html" class="block py-2 px-3 text-brand font-bold" aria-current="page">Comunidad</a></li>
+                </ul>
+            </div>
+            
+            <div class="hidden md:flex md:order-2 space-x-3">
+                <a href="usuario.html" class="text-white bg-slate-900 hover:bg-slate-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center transition transform hover:scale-105">
+                    <i class="fa-regular fa-user mr-2"></i> Iniciar Sesión
+                </a>
+            </div>
+        </div>
+        
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <ul class="flex flex-col p-4 font-medium">
+                <li><a href="index.html" class="block py-2 px-3 text-brand bg-gray-50 rounded">Inicio</a></li>
+                <li><a href="cursos.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Cursos</a></li>
+                <li><a href="juegos.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Juegos</a></li>
+                <li><a href="comunidad.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Comunidad</a></li>
+                <li class="mt-2 border-t pt-2"><a href="usuario.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded font-bold">👤 Iniciar Sesión</a></li>
+                <li><a href="confgperfil.html" class="block py-2 px-3 text-brand hover:bg-blue-50 rounded font-bold">⚙️ Mi Panel (Demo)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION COMUNIDAD -->
+    <section class="pt-32 pb-12 px-4 relative overflow-hidden bg-teal-600 text-white rounded-b-[3rem] shadow-2xl mb-12">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <!-- Decoraciones -->
+        <div class="absolute top-10 left-10 text-6xl opacity-30 animate-float"><i class="fa-solid fa-comments"></i></div>
+        <div class="absolute bottom-20 right-10 text-6xl opacity-30 animate-float" style="animation-delay: 1s;"><i class="fa-solid fa-globe"></i></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="inline-block px-4 py-1.5 mb-4 text-sm font-bold tracking-wider text-teal-600 uppercase bg-white rounded-full shadow-lg">
+                Comunidad Global
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6">Conecta y Aprende</h1>
+            <p class="text-xl text-teal-100 max-w-2xl mx-auto">
+                Únete a miles de estudiantes. Participa en foros, asiste a eventos culturales y practica con amigos de todo el mundo.
+            </p>
+            
+            <div class="mt-8 flex justify-center gap-4">
+                <button onclick="openForumModal()" class="bg-white text-teal-700 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-teal-50 transition transform hover:-translate-y-1">
+                    <i class="fa-solid fa-pen-to-square mr-2"></i> Crear Publicación
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 pb-20 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- COLUMNA IZQUIERDA: EVENTOS Y CLUBS (Principal) -->
+        <div class="lg:col-span-2 space-y-10">
+            
+            <!-- SECCIÓN EVENTOS DESTACADOS -->
+            <section>
+                <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-star text-orange-500"></i> Eventos de la Semana
+                </h2>
+                
+                <!-- Banner Evento Principal -->
+                <div class="relative bg-gradient-to-r from-purple-600 to-indigo-600 rounded-[2rem] p-8 text-white shadow-xl overflow-hidden mb-6 group cursor-pointer hover:shadow-2xl transition-all">
+                    <div class="absolute right-0 bottom-0 w-64 h-64 bg-white opacity-10 rounded-full blur-3xl group-hover:opacity-20 transition"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row items-center gap-6">
+                        <div class="bg-white/20 p-4 rounded-2xl backdrop-blur-md">
+                            <i class="fa-solid fa-torii-gate text-5xl"></i>
+                        </div>
+                        <div class="flex-1 text-center md:text-left">
+                            <div class="text-sm font-bold text-purple-200 uppercase tracking-wider mb-1">Semana Cultural</div>
+                            <h3 class="text-3xl font-extrabold mb-2">Festival de Japón</h3>
+                            <p class="text-purple-100 mb-4">Descubre la historia del té, aprende caligrafía básica y participa en el concurso de cosplay virtual.</p>
+                            <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                                <span class="bg-white/20 px-3 py-1 rounded-lg text-sm font-medium"><i class="fa-regular fa-clock mr-1"></i> Jueves 18:00 MX</span>
+                                <button class="bg-white text-purple-700 px-4 py-1 rounded-lg text-sm font-bold hover:bg-purple-50 transition">Asistir</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mini Eventos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 hover:border-blue-200 transition cursor-pointer">
+                        <div class="bg-blue-100 p-3 rounded-xl text-blue-600">
+                            <i class="fa-solid fa-video text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Cineclub Francés</h4>
+                            <p class="text-xs text-slate-500">Discusión: "Amélie"</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 hover:border-green-200 transition cursor-pointer">
+                        <div class="bg-green-100 p-3 rounded-xl text-green-600">
+                            <i class="fa-solid fa-microphone-lines text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Karaoke en Inglés</h4>
+                            <p class="text-xs text-slate-500">¡Canta y practica!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN CLUBS DE CONVERSACIÓN -->
+            <section>
+                <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-users text-teal-500"></i> Clubs de Conversación
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Club 1 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 hover:shadow-md transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-orange-100 text-orange-600 p-3 rounded-xl">
+                                <i class="fa-solid fa-book-open-reader text-2xl"></i>
+                            </div>
+                            <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded-full">En línea • 15 Miembros</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800 mb-1">Club de Lectura</h3>
+                        <p class="text-slate-500 text-sm mb-4">Leemos cuentos cortos en español e inglés y los debatimos.</p>
+                        <button class="w-full border border-slate-200 text-slate-600 font-bold py-2 rounded-xl hover:bg-slate-50 transition">Unirse al Grupo</button>
+                    </div>
+
+                    <!-- Club 2 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 hover:shadow-md transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-pink-100 text-pink-600 p-3 rounded-xl">
+                                <i class="fa-solid fa-gamepad text-2xl"></i>
+                            </div>
+                            <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded-full">En línea • 32 Miembros</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800 mb-1">Gamers Bilingües</h3>
+                        <p class="text-slate-500 text-sm mb-4">Jugamos Among Us y Minecraft practicando idiomas.</p>
+                        <button class="w-full border border-slate-200 text-slate-600 font-bold py-2 rounded-xl hover:bg-slate-50 transition">Unirse al Grupo</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN FORO DE DISCUSIÓN -->
+            <section>
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-comments text-blue-500"></i> Discusiones Recientes
+                    </h2>
+                    <div class="flex gap-2">
+                        <button class="text-sm font-bold text-brand bg-blue-50 px-3 py-1 rounded-lg">Populares</button>
+                        <button class="text-sm font-bold text-slate-500 hover:bg-slate-100 px-3 py-1 rounded-lg">Nuevos</button>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Post 1 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 hover:border-brand transition cursor-pointer group">
+                        <div class="flex gap-4">
+                            <div class="flex flex-col items-center gap-1 text-slate-400">
+                                <button class="hover:text-brand"><i class="fa-solid fa-caret-up text-2xl"></i></button>
+                                <span class="font-bold text-slate-700">45</span>
+                                <button class="hover:text-red-500"><i class="fa-solid fa-caret-down text-2xl"></i></button>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full">GRAMÁTICA</span>
+                                    <span class="text-xs text-slate-400">Publicado por <strong class="text-slate-600">AnaP</strong> hace 2h</span>
+                                </div>
+                                <h3 class="font-bold text-lg text-slate-800 group-hover:text-brand transition">¿Diferencia entre "Por" y "Para"? Ayuda 😅</h3>
+                                <p class="text-slate-500 text-sm line-clamp-2">Siempre me confundo cuando tengo que usarlos. ¿Alguien tiene un truco o regla mnemotécnica para recordarlo fácil?</p>
+                                <div class="mt-3 flex items-center gap-4 text-xs text-slate-400 font-bold">
+                                    <span class="hover:text-slate-600"><i class="fa-regular fa-comment-dots mr-1"></i> 12 Comentarios</span>
+                                    <span class="hover:text-slate-600"><i class="fa-solid fa-share mr-1"></i> Compartir</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post 2 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 hover:border-brand transition cursor-pointer group">
+                        <div class="flex gap-4">
+                            <div class="flex flex-col items-center gap-1 text-slate-400">
+                                <button class="hover:text-brand"><i class="fa-solid fa-caret-up text-2xl"></i></button>
+                                <span class="font-bold text-slate-700">128</span>
+                                <button class="hover:text-red-500"><i class="fa-solid fa-caret-down text-2xl"></i></button>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="bg-purple-100 text-purple-700 text-[10px] font-bold px-2 py-0.5 rounded-full">CULTURA</span>
+                                    <span class="text-xs text-slate-400">Publicado por <strong class="text-slate-600">Hiroshi</strong> hace 5h</span>
+                                </div>
+                                <h3 class="font-bold text-lg text-slate-800 group-hover:text-brand transition">Mi viaje a México: Lo que aprendí</h3>
+                                <p class="text-slate-500 text-sm line-clamp-2">Acabo de volver de CDMX y Oaxaca. La comida es increíble, pero lo mejor fue la gente. Aquí les dejo algunas frases de "slang" que aprendí.</p>
+                                <div class="mt-3 flex items-center gap-4 text-xs text-slate-400 font-bold">
+                                    <span class="hover:text-slate-600"><i class="fa-regular fa-comment-dots mr-1"></i> 34 Comentarios</span>
+                                    <span class="hover:text-slate-600"><i class="fa-solid fa-share mr-1"></i> Compartir</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- COLUMNA DERECHA: SIDEBAR -->
+        <div class="space-y-8">
+            
+            <!-- FEED DE ACTIVIDAD -->
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                <h3 class="font-bold text-slate-800 mb-4">Actividad Reciente</h3>
+                <div class="space-y-4 relative">
+                    <!-- Línea conectora -->
+                    <div class="absolute left-3.5 top-2 bottom-2 w-0.5 bg-slate-100"></div>
+
+                    <div class="flex gap-3 relative">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-8 h-8 rounded-full border-2 border-white shadow-sm bg-slate-100 z-10">
+                        <div>
+                            <p class="text-sm text-slate-600"><strong class="text-slate-900">Felix</strong> completó el nivel <span class="text-brand font-bold">Japonés N5</span>.</p>
+                            <span class="text-xs text-slate-400">Hace 10 min</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 relative">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" class="w-8 h-8 rounded-full border-2 border-white shadow-sm bg-slate-100 z-10">
+                        <div>
+                            <p class="text-sm text-slate-600"><strong class="text-slate-900">Sarah</strong> ganó la medalla <span class="text-orange-500 font-bold">🔥 Racha de 7 días</span>.</p>
+                            <span class="text-xs text-slate-400">Hace 45 min</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 relative">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Mike" class="w-8 h-8 rounded-full border-2 border-white shadow-sm bg-slate-100 z-10">
+                        <div>
+                            <p class="text-sm text-slate-600"><strong class="text-slate-900">Mike</strong> publicó una nueva pregunta en el foro.</p>
+                            <span class="text-xs text-slate-400">Hace 1 hora</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RANKING -->
+            <div class="bg-slate-900 p-6 rounded-[2rem] shadow-lg text-white">
+                <h3 class="font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-trophy text-yellow-400"></i> Top Estudiantes</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between bg-white/10 p-2 rounded-xl">
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-yellow-400 w-4">1</span>
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Ana" class="w-8 h-8 rounded-full bg-white/20">
+                            <span class="font-medium text-sm">Ana P.</span>
+                        </div>
+                        <span class="text-xs font-bold text-brand-light">1500 XP</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 rounded-xl">
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-slate-400 w-4">2</span>
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-8 h-8 rounded-full bg-white/20">
+                            <span class="font-medium text-sm">Felix T.</span>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400">1250 XP</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 rounded-xl">
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-orange-400 w-4">3</span>
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" class="w-8 h-8 rounded-full bg-white/20">
+                            <span class="font-medium text-sm">John D.</span>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400">980 XP</span>
+                    </div>
+                </div>
+                <button class="w-full mt-4 text-xs font-bold text-slate-400 hover:text-white transition">Ver Ranking Completo</button>
+            </div>
+
+            <!-- TEMAS POPULARES (Etiquetas) -->
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                <h3 class="font-bold text-slate-800 mb-4">Etiquetas Populares</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-slate-100 rounded-lg text-xs font-bold text-slate-500 hover:bg-brand hover:text-white transition cursor-pointer">#Gramática</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded-lg text-xs font-bold text-slate-500 hover:bg-brand hover:text-white transition cursor-pointer">#Japón</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded-lg text-xs font-bold text-slate-500 hover:bg-brand hover:text-white transition cursor-pointer">#InglésBásico</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded-lg text-xs font-bold text-slate-500 hover:bg-brand hover:text-white transition cursor-pointer">#Pronunciación</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded-lg text-xs font-bold text-slate-500 hover:bg-brand hover:text-white transition cursor-pointer">#Ayuda</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-100 py-8 text-center">
+        <p class="text-slate-500 font-medium">© 2025 Language Playing — Aprende con diversión</p>
+    </footer>
+
+    <!-- Script para Modal de "Crear Publicación" (Simulado) -->
+    <script>
+        function openForumModal() {
+            Swal.fire({
+                title: 'Crear Nueva Publicación',
+                html: `
+                    <input id="swal-input1" class="swal2-input" placeholder="Título de tu pregunta">
+                    <textarea id="swal-input2" class="swal2-textarea" placeholder="Escribe aquí tu duda o comentario..."></textarea>
+                    <select class="swal2-select" style="display: flex; width: 80%; margin: 1em auto;">
+                        <option value="" disabled selected>Selecciona una categoría</option>
+                        <option>Gramática</option>
+                        <option>Cultura</option>
+                        <option>Vocabulario</option>
+                        <option>Off-topic</option>
+                    </select>
+                `,
+                confirmButtonText: 'Publicar',
+                confirmButtonColor: '#0EA5E9',
+                showCancelButton: true,
+                cancelButtonText: 'Cancelar',
+                preConfirm: () => {
+                    return [
+                        document.getElementById('swal-input1').value,
+                        document.getElementById('swal-input2').value
+                    ]
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire('¡Publicado!', 'Tu mensaje ha sido añadido al foro.', 'success');
+                }
+            })
+        }
+    </script>
+
+</body>
+</html>

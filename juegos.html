@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos - Language Playing</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuente Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#E0F2FE',
+                            DEFAULT: '#0EA5E9',
+                            dark: '#0284C7',
+                        },
+                        game: {
+                            primary: '#8B5CF6', /* Violeta */
+                            secondary: '#EC4899', /* Rosa */
+                            accent: '#F59E0B', /* Ámbar */
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-gentle': 'bounce 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                            '100%': { transform: 'translateY(0px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-200 bg-white/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 py-3">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="bg-brand text-white p-2 rounded-xl">
+                    <i class="fa-solid fa-shapes text-xl"></i>
+                </div>
+                <span class="self-center text-2xl font-extrabold whitespace-nowrap text-slate-800 tracking-tight">Language<span class="text-brand">Playing</span></span>
+            </a>
+            
+            <button data-collapse-toggle="navbar-sticky" type="button" class="md:hidden p-2 text-gray-500 rounded-lg hover:bg-gray-100" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+            
+            <div class="hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li><a href="index.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Inicio</a></li>
+                    <li><a href="cursos.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Cursos</a></li>
+                    <li><a href="juegos.html" class="block py-2 px-3 text-brand font-bold" aria-current="page">Juegos</a></li>
+                    <li><a href="comunidad.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Comunidad</a></li>
+                </ul>
+            </div>
+            
+            <div class="hidden md:flex md:order-2 space-x-3">
+                <a href="usuario.html" class="text-white bg-slate-900 hover:bg-slate-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center transition transform hover:scale-105">
+                    <i class="fa-regular fa-user mr-2"></i> Iniciar Sesión
+                </a>
+            </div>
+        </div>
+        
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <ul class="flex flex-col p-4 font-medium">
+                <li><a href="index.html" class="block py-2 px-3 text-brand bg-gray-50 rounded">Inicio</a></li>
+                <li><a href="cursos.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Cursos</a></li>
+                <li><a href="juegos.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Juegos</a></li>
+                <li><a href="comunidad.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Comunidad</a></li>
+                <li class="mt-2 border-t pt-2"><a href="usuario.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded font-bold">👤 Iniciar Sesión</a></li>
+                <li><a href="confgperfil.html" class="block py-2 px-3 text-brand hover:bg-blue-50 rounded font-bold">⚙️ Mi Panel (Demo)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION JUEGOS (Estilo Arcade/Divertido) -->
+    <section class="pt-32 pb-12 px-4 relative overflow-hidden bg-violet-600 text-white rounded-b-[3rem] shadow-2xl mb-12">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        
+        <!-- Elementos flotantes gamer -->
+        <div class="absolute top-10 left-10 text-6xl opacity-30 animate-float"><i class="fa-solid fa-gamepad"></i></div>
+        <div class="absolute bottom-10 right-10 text-6xl opacity-30 animate-float" style="animation-delay: 1s;"><i class="fa-solid fa-puzzle-piece"></i></div>
+        <div class="absolute top-1/2 right-20 text-4xl opacity-20 animate-bounce-gentle"><i class="fa-solid fa-star"></i></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="inline-block px-4 py-1.5 mb-4 text-sm font-bold tracking-wider text-violet-600 uppercase bg-white rounded-full shadow-lg">
+                Game Zone
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">
+                Aprende Jugando
+            </h1>
+            <p class="text-xl text-violet-100 max-w-2xl mx-auto">
+                Refuerza tu vocabulario y gramática sin sentir que estudias. ¡Supera los niveles y gana medallas!
+            </p>
+        </div>
+    </section>
+
+    <!-- GRID DE JUEGOS -->
+    <section class="px-4 pb-20">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Categoría: Vocabulario -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-font text-purple-500"></i> Vocabulario y Palabras
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- JUEGO 1: Match Words -->
+                    <a href="match_words.html" class="group relative bg-white p-6 rounded-[2rem] shadow-lg border-2 border-purple-50 hover:border-purple-300 transition-all hover:-translate-y-2 overflow-hidden">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 bg-purple-100 rounded-full group-hover:bg-purple-200 transition-colors"></div>
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 bg-purple-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-purple-500/30 mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-tags"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-purple-600 transition">Match Words</h3>
+                            <p class="text-slate-500 text-sm mb-4">Conecta cada palabra con su significado antes de que se acabe el tiempo.</p>
+                            <div class="flex items-center gap-2 text-xs font-bold text-purple-500 uppercase tracking-wide">
+                                <i class="fa-solid fa-play"></i> Jugar Ahora
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- JUEGO 2: Word Search -->
+                    <a href="word_search.html" class="group relative bg-white p-6 rounded-[2rem] shadow-lg border-2 border-pink-50 hover:border-pink-300 transition-all hover:-translate-y-2 overflow-hidden">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 bg-pink-100 rounded-full group-hover:bg-pink-200 transition-colors"></div>
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 bg-pink-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-pink-500/30 mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-table-cells"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-pink-600 transition">Sopa de Letras</h3>
+                            <p class="text-slate-500 text-sm mb-4">Encuentra las palabras ocultas en la cuadrícula. ¡Entrena tu vista!</p>
+                            <div class="flex items-center gap-2 text-xs font-bold text-pink-500 uppercase tracking-wide">
+                                <i class="fa-solid fa-play"></i> Jugar Ahora
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- JUEGO 3: Memory Card -->
+                    <a href="memory_card.html" class="group relative bg-white p-6 rounded-[2rem] shadow-lg border-2 border-blue-50 hover:border-blue-300 transition-all hover:-translate-y-2 overflow-hidden">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 bg-blue-100 rounded-full group-hover:bg-blue-200 transition-colors"></div>
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 bg-blue-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-blue-500/30 mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition">Memorama</h3>
+                            <p class="text-slate-500 text-sm mb-4">Ejercita tu memoria encontrando los pares de imágenes y palabras.</p>
+                            <div class="flex items-center gap-2 text-xs font-bold text-blue-500 uppercase tracking-wide">
+                                <i class="fa-solid fa-play"></i> Jugar Ahora
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Categoría: Retos Rápidos -->
+            <div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-stopwatch text-orange-500"></i> Velocidad y Oído
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- JUEGO 4: Listening Race -->
+                    <a href="listening_race.html" class="group relative bg-white p-6 rounded-[2rem] shadow-lg border-2 border-indigo-50 hover:border-indigo-300 transition-all hover:-translate-y-2 overflow-hidden">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 bg-indigo-100 rounded-full group-hover:bg-indigo-200 transition-colors"></div>
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 bg-indigo-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-indigo-500/30 mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-headphones"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-indigo-600 transition">Listening Race</h3>
+                            <p class="text-slate-500 text-sm mb-4">Escucha el audio y selecciona la opción correcta lo más rápido posible.</p>
+                            <div class="flex items-center gap-2 text-xs font-bold text-indigo-500 uppercase tracking-wide">
+                                <i class="fa-solid fa-play"></i> Jugar Ahora
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- JUEGO 5: Quick Quiz -->
+                    <a href="quick_quiz.html" class="group relative bg-white p-6 rounded-[2rem] shadow-lg border-2 border-orange-50 hover:border-orange-300 transition-all hover:-translate-y-2 overflow-hidden">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 bg-orange-100 rounded-full group-hover:bg-orange-200 transition-colors"></div>
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-orange-500/30 mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-orange-600 transition">Quick Quiz</h3>
+                            <p class="text-slate-500 text-sm mb-4">Responde preguntas de gramática contra el reloj. ¡No falles!</p>
+                            <div class="flex items-center gap-2 text-xs font-bold text-orange-500 uppercase tracking-wide">
+                                <i class="fa-solid fa-play"></i> Jugar Ahora
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- JUEGO 6: Sentence Builder -->
+                    <a href="sentence_builder.html" class="group relative bg-white p-6 rounded-[2rem] shadow-lg border-2 border-teal-50 hover:border-teal-300 transition-all hover:-translate-y-2 overflow-hidden">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 bg-teal-100 rounded-full group-hover:bg-teal-200 transition-colors"></div>
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 bg-teal-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-teal-500/30 mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-hammer"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-teal-600 transition">Ordena la Frase</h3>
+                            <p class="text-slate-500 text-sm mb-4">Arrastra y suelta las palabras para formar oraciones correctas.</p>
+                            <div class="flex items-center gap-2 text-xs font-bold text-teal-500 uppercase tracking-wide">
+                                <i class="fa-solid fa-play"></i> Jugar Ahora
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- RANKING SEMANAL (Gamificación) -->
+    <section class="bg-slate-900 py-12 text-white rounded-t-[3rem] mx-2 md:mx-4">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-8 text-brand"><i class="fa-solid fa-trophy text-yellow-400 mr-2"></i> Top Jugadores Semanales</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+                <!-- Puesto 2 -->
+                <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 order-2 md:order-1">
+                    <div class="text-4xl mb-2">🥈</div>
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-16 h-16 rounded-full mx-auto mb-2 border-2 border-slate-500">
+                    <div class="font-bold">Felix T.</div>
+                    <div class="text-sm text-slate-400">1,250 XP</div>
+                </div>
+                
+                <!-- Puesto 1 (Destacado) -->
+                <div class="bg-gradient-to-b from-yellow-500/20 to-slate-800 p-6 rounded-2xl border-2 border-yellow-500 order-1 md:order-2 transform scale-110 shadow-lg shadow-yellow-500/20">
+                    <div class="text-5xl mb-2 animate-bounce-gentle">👑</div>
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Ana" class="w-20 h-20 rounded-full mx-auto mb-2 border-4 border-yellow-500">
+                    <div class="font-bold text-xl text-yellow-400">Ana P.</div>
+                    <div class="text-sm text-slate-300">1,500 XP</div>
+                </div>
+
+                <!-- Puesto 3 -->
+                <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 order-3">
+                    <div class="text-4xl mb-2">🥉</div>
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" class="w-16 h-16 rounded-full mx-auto mb-2 border-2 border-orange-700">
+                    <div class="font-bold">John D.</div>
+                    <div class="text-sm text-slate-400">980 XP</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-100 py-8 text-center">
+        <p class="text-slate-500 font-medium">© 2025 Language Playing — Aprende con diversión</p>
+    </footer>
+
+</body>
+</html>

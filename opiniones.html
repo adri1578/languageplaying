@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opiniones - Language Playing</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuente Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#E0F2FE',
+                            DEFAULT: '#0EA5E9',
+                            dark: '#0284C7',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-5px)' },
+                            '100%': { transform: 'translateY(0px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- NAV -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-200 bg-white/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 py-3">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="bg-brand text-white p-2 rounded-xl">
+                    <i class="fa-solid fa-shapes text-xl"></i>
+                </div>
+                <span class="self-center text-2xl font-extrabold whitespace-nowrap text-slate-800 tracking-tight">Language<span class="text-brand">Playing</span></span>
+            </a>
+            
+            <button data-collapse-toggle="navbar-sticky" type="button" class="md:hidden p-2 text-gray-500 rounded-lg hover:bg-gray-100" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+            
+            <div class="hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li><a href="index.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Inicio</a></li>
+                    <li><a href="quienessomos.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Quiénes somos</a></li>
+                    <li><a href="historia.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Historia</a></li>
+                    <li><a href="opiniones.html" class="block py-2 px-3 text-brand font-bold" aria-current="page">Opiniones</a></li>
+                </ul>
+            </div>
+            
+             <div class="hidden md:flex md:order-2">
+                <a href="perfil.html" class="text-white bg-slate-900 hover:bg-slate-800 font-medium rounded-full text-sm px-5 py-2.5 transition transform hover:scale-105">
+                    <i class="fa-regular fa-user mr-2"></i> Mi Perfil
+                </a>
+            </div>
+        </div>
+        
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <ul class="flex flex-col p-4 font-medium">
+                <li><a href="index.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Inicio</a></li>
+                <li><a href="quienessomos.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Quiénes somos</a></li>
+                <li><a href="historia.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Historia</a></li>
+                <li><a href="opiniones.html" class="block py-2 px-3 text-brand bg-blue-50 rounded">Opiniones</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HEADER / HERO -->
+    <section class="pt-32 pb-12 px-4 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-yellow-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-light rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-sm font-bold mb-4">
+                <i class="fa-solid fa-star text-yellow-500"></i> 4.9/5 Promedio
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6">
+                Lo que dicen nuestros <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-orange-500">Language Players.</span>
+            </h1>
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto mb-10">
+                Historias reales de personas que dejaron de estudiar idiomas y empezaron a jugarlos.
+            </p>
+        </div>
+    </section>
+
+    <!-- RESEÑAS (Diseño Masonry / Muro) -->
+    <section class="px-4 pb-20">
+        <div class="max-w-7xl mx-auto">
+            <!-- Grid Responsivo: 1 col móvil, 2 col tablet, 3 col escritorio -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Columna 1 -->
+                <div class="flex flex-col gap-6">
+                    <!-- Reseña 1 -->
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-shadow duration-300 group">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-xl">
+                                SC
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Sofía Castillo</h4>
+                                <div class="text-xs text-slate-500 flex items-center gap-1">
+                                    <i class="fa-solid fa-flag text-blue-400"></i> Estudiante de Francés
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex text-yellow-400 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed">
+                            "Antes me aburría muchísimo con los libros de gramática. Aquí, con los retos diarios, siento que estoy jugando. ¡Ya puedo pedir mi café en París sin miedo!"
+                        </p>
+                    </div>
+
+                    <!-- Reseña 2 (Destacada) -->
+                    <div class="bg-gradient-to-br from-brand to-brand-dark p-6 rounded-3xl shadow-lg text-white transform hover:-translate-y-1 transition-transform">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                    <i class="fa-regular fa-user"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Miguel Ángel</h4>
+                                    <span class="text-xs text-blue-100 opacity-80">Ruso Básico</span>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-quote-right text-4xl text-white/20"></i>
+                        </div>
+                        <p class="font-medium text-lg mb-4">
+                            "Med, el oso, es el mejor compañero. La interfaz es súper intuitiva y moderna. ¡100% recomendada!"
+                        </p>
+                        <div class="text-sm opacity-90 text-right">- Hace 2 días</div>
+                    </div>
+                </div>
+
+                <!-- Columna 2 -->
+                <div class="flex flex-col gap-6">
+                    <!-- Reseña 3 -->
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" class="w-12 h-12 rounded-full bg-slate-100">
+                            <div>
+                                <h4 class="font-bold text-slate-900">Felix Torres</h4>
+                                <div class="text-xs text-slate-500 flex items-center gap-1">
+                                    <i class="fa-solid fa-flag text-red-400"></i> Estudiante de Japonés
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex text-yellow-400 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed">
+                            "La comunidad es increíble. He hecho amigos de otros países en el chat y practicamos juntos. Los juegos de vocabulario son adictivos."
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex gap-2">
+                             <span class="bg-purple-50 text-purple-600 text-xs px-2 py-1 rounded-md font-medium">#Comunidad</span>
+                             <span class="bg-green-50 text-green-600 text-xs px-2 py-1 rounded-md font-medium">#Diversión</span>
+                        </div>
+                    </div>
+
+                     <!-- Reseña 4 -->
+                     <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center text-pink-600 font-bold text-xl">
+                                L
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Laura M.</h4>
+                                <div class="text-xs text-slate-500">Inglés Avanzado</div>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed">
+                            "Me encanta que puedo usarla en el celular mientras voy al trabajo. Las lecciones son cortas pero efectivas."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna 3 -->
+                <div class="flex flex-col gap-6">
+                     <!-- Reseña 5 -->
+                     <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Annie" alt="User" class="w-12 h-12 rounded-full bg-slate-100">
+                            <div>
+                                <h4 class="font-bold text-slate-900">Ana P.</h4>
+                                <div class="text-xs text-slate-500">Multilenguaje</div>
+                            </div>
+                        </div>
+                        <div class="flex text-yellow-400 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed">
+                            "He probado muchas apps, pero Language Playing tiene algo especial. El diseño es hermoso y realmente te motiva a seguir."
+                        </p>
+                    </div>
+
+                    <!-- Cuadro de estadísticas -->
+                    <div class="bg-slate-900 p-6 rounded-3xl shadow-lg text-white text-center flex flex-col justify-center h-full min-h-[200px] relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-brand rounded-full filter blur-3xl opacity-20"></div>
+                        <h3 class="text-5xl font-extrabold mb-2 text-brand animate-pulse-slow">+15k</h3>
+                        <p class="text-lg font-medium text-slate-300">Reseñas de 5 estrellas</p>
+                        <div class="mt-6 flex justify-center gap-2">
+                             <div class="w-2 h-2 rounded-full bg-brand"></div>
+                             <div class="w-2 h-2 rounded-full bg-brand opacity-50"></div>
+                             <div class="w-2 h-2 rounded-full bg-brand opacity-25"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE OPINIÓN (Estilizado) -->
+    <section class="bg-white py-16 border-t border-slate-100">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-slate-900">¿Y tú qué opinas?</h2>
+                <p class="text-slate-500 mt-2">Tu experiencia nos ayuda a mejorar y motiva a otros.</p>
+            </div>
+            
+            <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-200 shadow-inner">
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Nombre</label>
+                            <input type="text" placeholder="Ej. Juan Pérez" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Curso</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition bg-white text-slate-600">
+                                <option>Selecciona un curso</option>
+                                <option>Inglés</option>
+                                <option>Francés</option>
+                                <option>Ruso</option>
+                                <option>Japonés</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Tu Opinión</label>
+                        <textarea rows="4" placeholder="Cuéntanos tu experiencia..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition bg-white"></textarea>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <div class="flex gap-2 text-2xl text-slate-300 cursor-pointer hover:text-yellow-400 transition-colors">
+                            <i class="fa-solid fa-star hover:text-yellow-400 transition"></i>
+                            <i class="fa-solid fa-star hover:text-yellow-400 transition"></i>
+                            <i class="fa-solid fa-star hover:text-yellow-400 transition"></i>
+                            <i class="fa-solid fa-star hover:text-yellow-400 transition"></i>
+                            <i class="fa-solid fa-star hover:text-yellow-400 transition"></i>
+                        </div>
+                        <button type="button" class="bg-brand hover:bg-brand-dark text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:shadow-blue-500/30 transition transform hover:-translate-y-1">
+                            Enviar Reseña
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-100 py-8 text-center">
+        <p class="text-slate-500 font-medium">© 2025 Language Playing — Aprende con diversión</p>
+        <div class="flex justify-center gap-4 mt-4 text-slate-400">
+            <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+    </footer>
+
+</body>
+</html>

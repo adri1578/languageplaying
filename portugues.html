@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de Portugués - Language Playing</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuente Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#E0F2FE',
+                            DEFAULT: '#0EA5E9',
+                            dark: '#0284C7',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                            '100%': { transform: 'translateY(0px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-200 bg-white/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 py-3">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="bg-brand text-white p-2 rounded-xl">
+                    <i class="fa-solid fa-shapes text-xl"></i>
+                </div>
+                <span class="self-center text-2xl font-extrabold whitespace-nowrap text-slate-800 tracking-tight">Language<span class="text-brand">Playing</span></span>
+            </a>
+            
+            <button data-collapse-toggle="navbar-sticky" type="button" class="md:hidden p-2 text-gray-500 rounded-lg hover:bg-gray-100" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+            
+            <div class="hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li><a href="index.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Inicio</a></li>
+                    <li><a href="cursos.html" class="block py-2 px-3 text-brand font-bold" aria-current="page">Cursos</a></li>
+                    <li><a href="historia.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Historia</a></li>
+                    <li><a href="opiniones.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Opiniones</a></li>
+                </ul>
+            </div>
+            
+            <div class="hidden md:flex md:order-2 space-x-3">
+                <a href="usuario.html" class="text-white bg-slate-900 hover:bg-slate-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center transition transform hover:scale-105">
+                    <i class="fa-regular fa-user mr-2"></i> Iniciar Sesión
+                </a>
+            </div>
+        </div>
+        
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <ul class="flex flex-col p-4 font-medium">
+                <li><a href="index.html" class="block py-2 px-3 text-brand bg-gray-50 rounded">Inicio</a></li>
+                <li><a href="cursos.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Cursos</a></li>
+                <li><a href="historia.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Historia</a></li>
+                <li><a href="opiniones.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Opiniones</a></li>
+                <li class="mt-2 border-t pt-2"><a href="usuario.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded font-bold">👤 Iniciar Sesión</a></li>
+                <li><a href="confgperfil.html" class="block py-2 px-3 text-brand hover:bg-blue-50 rounded font-bold">⚙️ Mi Panel (Demo)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION PORTUGUÉS (Estilo Esmeralda/Tropical) -->
+    <section class="pt-32 pb-12 px-4 relative overflow-hidden bg-emerald-600 text-white rounded-b-[3rem] shadow-2xl mb-12">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <!-- Decoraciones flotantes -->
+        <div class="absolute top-10 right-10 text-9xl opacity-20 animate-float">🇧🇷</div>
+        <div class="absolute bottom-10 left-10 text-9xl opacity-20 animate-float" style="animation-delay: 1.5s;">🇵🇹</div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="inline-block px-4 py-1.5 mb-4 text-sm font-bold tracking-wider text-emerald-600 uppercase bg-white rounded-full shadow-lg">
+                Curso de Português
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6">Domina el Portugués</h1>
+            <p class="text-xl text-emerald-100 max-w-2xl mx-auto">
+                Desde las playas de Río hasta las calles de Lisboa. Aprende un idioma lleno de ritmo y calidez.
+            </p>
+        </div>
+    </section>
+
+    <!-- NIVELES -->
+    <section class="px-4 pb-20">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 border-l-8 border-emerald-500 pl-4 flex items-center gap-3">
+                Niveles Disponibles
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- NIVEL 0: GRATUITO -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-lg border-2 border-teal-100 hover:border-teal-300 transition-all hover:-translate-y-1 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-teal-50 w-24 h-24 rounded-bl-[4rem] -mr-4 -mt-4 z-0"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-14 h-14 bg-teal-400 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-teal-400/30">
+                                <i class="fa-solid fa-gift"></i>
+                            </div>
+                            <span class="text-xl font-extrabold text-teal-500 bg-teal-50 px-3 py-1 rounded-full">GRATIS</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Intro al Portugués</h3>
+                        <p class="text-slate-500 mb-6 text-sm leading-relaxed">
+                            Empieza con lo básico: saludos ("Oi!"), números y frases para hacer amigos.
+                        </p>
+                        
+                        <ul class="mb-8 space-y-3 text-slate-500 text-sm">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-500"></i> Sonidos nasales básicos</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-500"></i> Vocabulario de viaje</li>
+                            <li class="flex items-center gap-2 opacity-50"><i class="fa-solid fa-xmark text-slate-400"></i> Sin tiempos verbales</li>
+                        </ul>
+
+                        <!-- ENLACE ACTUALIZADO: portuguesgratuito.html -->
+                        <a href="portuguesgratuito.html" class="block w-full text-center bg-teal-500 text-white py-3 rounded-xl font-bold hover:bg-teal-600 transition shadow-lg shadow-teal-500/20">
+                            Empezar Gratis
+                        </a>
+                    </div>
+                </div>
+
+                <!-- NIVEL 1: BÁSICO -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-lg border-2 border-transparent hover:border-emerald-200 transition-all hover:-translate-y-1 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-emerald-100 w-24 h-24 rounded-bl-[4rem] -mr-4 -mt-4 z-0"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-14 h-14 bg-emerald-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-emerald-500/30">
+                                <i class="fa-solid fa-umbrella-beach"></i>
+                            </div>
+                            <span class="text-3xl font-extrabold text-slate-800">$200</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Portugués Básico</h3>
+                        <p class="text-slate-500 mb-6 text-sm">Fundamentos esenciales. Presente, "ser vs estar" y vida cotidiana.</p>
+                        
+                        <ul class="mb-8 space-y-3 text-slate-500 text-sm">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Nivel A1</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Pronunciación BR/PT</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Diálogos simples</li>
+                        </ul>
+
+                        <button onclick="openPaymentModal('Portugués Básico', 200, 'portuguesbasico.html')" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold hover:bg-emerald-600 transition shadow-lg">
+                            Comprar Nivel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NIVEL 2: INTERMEDIO -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-lg border-2 border-transparent hover:border-yellow-200 transition-all hover:-translate-y-1 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-yellow-100 w-24 h-24 rounded-bl-[4rem] -mr-4 -mt-4 z-0"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-14 h-14 bg-yellow-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-yellow-500/30">
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+                            <span class="text-3xl font-extrabold text-slate-800">$200</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Portugués Intermedio</h3>
+                        <p class="text-slate-500 mb-6 text-sm">Fluidez conversacional. Pasados, futuro del subjuntivo y música.</p>
+                        
+                        <ul class="mb-8 space-y-3 text-slate-500 text-sm">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500"></i> Nivel A2-B1</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500"></i> Modismos brasileños</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500"></i> Cultura lusófona</li>
+                        </ul>
+
+                        <button onclick="openPaymentModal('Portugués Intermedio', 200, 'portuguesintermedio.html')" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold hover:bg-yellow-500 transition shadow-lg">
+                            Comprar Nivel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NIVEL 3: AVANZADO -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-lg border-2 border-transparent hover:border-red-200 transition-all hover:-translate-y-1 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-red-100 w-24 h-24 rounded-bl-[4rem] -mr-4 -mt-4 z-0"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-14 h-14 bg-red-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-red-500/30">
+                                <i class="fa-solid fa-masks-theater"></i>
+                            </div>
+                            <span class="text-3xl font-extrabold text-slate-800">$200</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Portugués Avanzado</h3>
+                        <p class="text-slate-500 mb-6 text-sm">Dominio total. Literatura, negocios y diferencias regionales.</p>
+                        
+                        <ul class="mb-8 space-y-3 text-slate-500 text-sm">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-red-500"></i> Nivel B2-C1</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-red-500"></i> Portugués formal</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-red-500"></i> Análisis de textos</li>
+                        </ul>
+
+                        <button onclick="openPaymentModal('Portugués Avanzado', 200, 'portuguesavanzado.html')" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold hover:bg-red-600 transition shadow-lg">
+                            Comprar Nivel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NIVEL 4: CERTIFICACIÓN -->
+                <div class="bg-slate-900 p-8 rounded-[2rem] shadow-xl border-2 border-yellow-500/50 transform md:scale-105 relative overflow-hidden text-white md:col-span-2 lg:col-span-1">
+                    <div class="absolute top-0 right-0 bg-yellow-500 w-32 h-32 rounded-bl-[100%] -mr-4 -mt-4 opacity-20 z-0"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-14 h-14 bg-yellow-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-yellow-500/50 animate-pulse">
+                                <i class="fa-solid fa-certificate"></i>
+                            </div>
+                            <span class="text-3xl font-extrabold text-yellow-400">$400</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white mb-2">Certificación CELPE-Bras</h3>
+                        <p class="text-slate-400 mb-6 text-sm">Prepárate para el examen oficial de competencia en lengua portuguesa.</p>
+                        
+                        <ul class="mb-8 space-y-3 text-slate-300 text-sm">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500"></i> Simulacros Examen</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500"></i> Diploma Digital</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500"></i> Práctica oral intensiva</li>
+                        </ul>
+
+                        <!-- ENLACE ACTUALIZADO: portuguescertificado.html -->
+                        <button onclick="openPaymentModal('Certificación Portugués', 400, 'portuguescertificado.html')" class="w-full bg-yellow-500 text-slate-900 py-3 rounded-xl font-bold hover:bg-yellow-400 transition shadow-lg shadow-yellow-500/20">
+                            Obtener Certificado
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE PAGO -->
+    <div id="payment-modal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closePaymentModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden animate-float">
+            <div class="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                <div class="font-bold text-slate-700 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-green-500"></i> Pago Seguro
+                </div>
+                <button onclick="closePaymentModal()" class="text-slate-400 hover:text-slate-600 transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-8">
+                <div class="text-center mb-6">
+                    <div class="text-slate-500 text-sm uppercase tracking-wider font-bold mb-1">Total a Pagar</div>
+                    <div class="text-5xl font-extrabold text-slate-900 mb-2" id="modal-price">$0.00</div>
+                    <div class="text-brand font-medium bg-blue-50 inline-block px-3 py-1 rounded-lg" id="modal-course-name">Curso</div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="processPayPal()" class="w-full bg-[#FFC439] hover:brightness-95 h-12 rounded-full flex items-center justify-center transition shadow-sm relative group overflow-hidden">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-6">
+                    </button>
+                    <button onclick="processPayPal()" class="w-full bg-[#2C2E2F] hover:bg-black h-12 rounded-full flex items-center justify-center text-white font-bold gap-2 transition shadow-sm">
+                        <i class="fa-regular fa-credit-card"></i> Tarjeta
+                    </button>
+                </div>
+                <div class="mt-6 text-center text-xs text-slate-400">
+                    <i class="fa-solid fa-lock"></i> Pagos procesados por Stripe/PayPal.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let targetUrl = "";
+
+        function openPaymentModal(courseName, price, url) {
+            document.getElementById('modal-course-name').innerText = courseName;
+            document.getElementById('modal-price').innerText = "$" + price + ".00";
+            targetUrl = url; 
+            document.getElementById('payment-modal').classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.add('hidden');
+        }
+
+        function processPayPal() {
+            closePaymentModal();
+            let timerInterval;
+            Swal.fire({
+                title: 'Conectando con PayPal...',
+                html: 'Procesando pago seguro.',
+                timer: 2000,
+                timerProgressBar: true,
+                didOpen: () => { Swal.showLoading(); },
+                willClose: () => { clearInterval(timerInterval); }
+            }).then((result) => {
+                Swal.fire({
+                    title: '¡Pago Exitoso!',
+                    text: 'Redirigiendo al contenido...',
+                    icon: 'success',
+                    timer: 1500,
+                    showConfirmButton: false
+                }).then(() => {
+                    window.location.href = targetUrl;
+                });
+            });
+        }
+    </script>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-100 py-8 text-center">
+        <p class="text-slate-500 font-medium">© 2025 Language Playing — Aprende con diversión</p>
+    </footer>
+
+</body>
+</html>

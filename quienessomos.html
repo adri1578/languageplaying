@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiénes Somos - Language Playing</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuente Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#E0F2FE',
+                            DEFAULT: '#0EA5E9',
+                            dark: '#0284C7',
+                        }
+                    },
+                    animation: {
+                        'scroll': 'scroll 25s linear infinite',
+                        'scroll-reverse': 'scroll-reverse 25s linear infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        'scroll-reverse': {
+                            '0%': { transform: 'translateX(-50%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ocultar barra de scroll pero permitir funcionalidad si es necesario */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- NAV (Igual al index para consistencia) -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-200 bg-white/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 py-3">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="bg-brand text-white p-2 rounded-xl">
+                    <i class="fa-solid fa-shapes text-xl"></i>
+                </div>
+                <span class="self-center text-2xl font-extrabold whitespace-nowrap text-slate-800 tracking-tight">Language<span class="text-brand">Playing</span></span>
+            </a>
+            
+            <button data-collapse-toggle="navbar-sticky" type="button" class="md:hidden p-2 text-gray-500 rounded-lg hover:bg-gray-100" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+            
+            <div class="hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li><a href="index.html" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Inicio</a></li>
+                    <li><a href="quienes.html" class="block py-2 px-3 text-brand font-bold" aria-current="page">Quiénes somos</a></li>
+                    <li><a href="#" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Historia</a></li>
+                    <li><a href="#" class="block py-2 px-3 text-slate-600 hover:text-brand transition">Opiniones</a></li>
+                </ul>
+            </div>
+            
+             <div class="hidden md:flex md:order-2">
+                <a href="usuario.html" class="text-white bg-slate-900 hover:bg-slate-800 font-medium rounded-full text-sm px-5 py-2.5 transition transform hover:scale-105">
+                    <i class="fa-regular fa-user mr-2"></i> Mi Perfil
+                </a>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <ul class="flex flex-col p-4 font-medium">
+                <li><a href="index.html" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Inicio</a></li>
+                <li><a href="quienes.html" class="block py-2 px-3 text-brand bg-blue-50 rounded">Quiénes somos</a></li>
+                <li><a href="#" class="block py-2 px-3 text-gray-900 hover:bg-gray-100 rounded">Historia</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HEADER / INTRODUCCIÓN -->
+    <section class="pt-32 pb-10 px-4 relative overflow-hidden">
+        <!-- Decoración de fondo (Blobs animados) -->
+        <div class="absolute top-0 left-0 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-0 right-0 w-72 h-72 bg-brand-light rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="text-brand font-bold tracking-wider uppercase text-sm mb-2 block">Nuestra Esencia</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 leading-tight">
+                Transformamos el aprendizaje <br/> en una <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-purple-600">aventura diaria.</span>
+            </h1>
+            <p class="text-xl text-slate-600 leading-relaxed">
+                Language Playing es más que una app; es una plataforma donde la educación se encuentra con la tecnología y la diversión.
+            </p>
+        </div>
+    </section>
+
+    <!-- BANNER DE MOVIMIENTO INFINITO (Carrusel Automático) -->
+    <div class="w-full bg-white py-12 border-y border-gray-100 overflow-hidden relative mb-16">
+        <div class="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent z-10"></div>
+        <div class="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent z-10"></div>
+        
+        <!-- Contenedor que se mueve -->
+        <div class="flex animate-scroll w-[200%]">
+            <!-- Bloque de imágenes 1 -->
+            <div class="flex items-center justify-around w-1/2 px-4 gap-8">
+                <!-- Tarjeta Foto 1 -->
+                <div class="w-64 h-40 rounded-2xl overflow-hidden shadow-lg relative group transform transition hover:scale-105">
+                     <!-- Placeholder colorido -->
+                    <div class="w-full h-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                        <i class="fa-solid fa-laptop-code text-white text-4xl opacity-50"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-black/50 p-2 text-white text-xs font-bold text-center">Tecnología</div>
+                </div>
+                 <!-- Tarjeta Foto 2 -->
+                 <div class="w-64 h-40 rounded-2xl overflow-hidden shadow-lg relative group transform transition hover:scale-105">
+                    <div class="w-full h-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                        <i class="fa-solid fa-gamepad text-white text-4xl opacity-50"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-black/50 p-2 text-white text-xs font-bold text-center">Gamificación</div>
+                </div>
+                 <!-- Tarjeta Foto 3 -->
+                 <div class="w-64 h-40 rounded-2xl overflow-hidden shadow-lg relative group transform transition hover:scale-105">
+                    <div class="w-full h-full bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center">
+                        <i class="fa-solid fa-earth-americas text-white text-4xl opacity-50"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-black/50 p-2 text-white text-xs font-bold text-center">Comunidad Global</div>
+                </div>
+                 <!-- Tarjeta Foto 4 -->
+                 <div class="w-64 h-40 rounded-2xl overflow-hidden shadow-lg relative group transform transition hover:scale-105">
+                    <div class="w-full h-full bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center">
+                        <i class="fa-solid fa-comments text-white text-4xl opacity-50"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-black/50 p-2 text-white text-xs font-bold text-center">Chat en Vivo</div>
+                </div>
+            </div>
+
+            <!-- Bloque de imágenes 2 (Duplicado para efecto infinito) -->
+            <div class="flex items-center justify-around w-1/2 px-4 gap-8">
+                <div class="w-64 h-40 rounded-2xl overflow-hidden shadow-lg relative group transform transition hover:scale-105">
+                    <div class="w-full h-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                        <i class="fa-solid fa-laptop-code text-white text-4xl opacity-50"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-black/50 p-2 text-white text-xs font-bold text-center">Tecnología</div>
+                </div>
+                 <div class="w-64 h-40 rounded-2xl overflow-hidden shadow-lg relative group transform transition hover:scale-105">
+                    <div class="w-full h-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                        <i class="fa-solid fa-gamepad text-white text-4xl opacity-50"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-black/50 p-2 text-white text-xs font-bold text-center">Gamificación</div>
+                </div>
+                 <div class="w-64 h-40 rounded-2xl overflow-hidden shadow-lg relative group transform transition hover:scale-105">
+                    <div class="w-full h-full bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center">
+                        <i class="fa-solid fa-earth-americas text-white text-4xl opacity-50"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-black/50 p-2 text-white text-xs font-bold text-center">Comunidad Global</div>
+                </div>
+                 <div class="w-64 h-40 rounded-2xl overflow-hidden shadow-lg relative group transform transition hover:scale-105">
+                    <div class="w-full h-full bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center">
+                        <i class="fa-solid fa-comments text-white text-4xl opacity-50"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-black/50 p-2 text-white text-xs font-bold text-center">Chat en Vivo</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MISIÓN Y VISIÓN (Grid Estilo Bento) -->
+    <section class="max-w-6xl mx-auto px-4 mb-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            
+            <!-- Tarjeta Misión -->
+            <div class="bg-white p-8 rounded-[2rem] shadow-xl border border-slate-100 flex flex-col justify-center relative overflow-hidden group">
+                <div class="absolute top-0 right-0 bg-blue-50 w-32 h-32 rounded-bl-[100px] -mr-4 -mt-4 z-0 transition-transform group-hover:scale-110"></div>
+                <div class="z-10 relative">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-brand text-2xl mb-6">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-800 mb-4">Nuestra Misión</h2>
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        Renovar la forma en que se aprenden idiomas integrando lo 
+                        <span class="font-bold text-brand">educativo</span>, lo 
+                        <span class="font-bold text-purple-500">tecnológico</span> y lo 
+                        <span class="font-bold text-orange-500">lúdico</span>. 
+                        Queremos que aprender sea una experiencia accesible, dinámica y personalizada.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tarjeta Visión -->
+            <div class="bg-slate-900 p-8 rounded-[2rem] shadow-xl text-white flex flex-col justify-center relative overflow-hidden group">
+                <div class="absolute bottom-0 left-0 bg-white/5 w-40 h-40 rounded-tr-[100px] -ml-4 -mb-4 z-0 transition-transform group-hover:scale-110"></div>
+                <div class="z-10 relative">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white text-2xl mb-6 backdrop-blur-sm">
+                        <i class="fa-regular fa-eye"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-4">Nuestra Visión</h2>
+                    <p class="text-slate-300 text-lg leading-relaxed">
+                        Consolidarnos como la plataforma líder en educación digital, reconocida por su innovación y diseño. Un ecosistema donde el éxito se mide en diversión y progreso real.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PERSONAJE "MED" (Extraído del PDF) -->
+    <section class="bg-orange-50 py-16 px-4 mb-20 relative overflow-hidden">
+         <!-- Patrón de fondo -->
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#F97316 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10">
+            <!-- Espacio para la imagen del oso -->
+            <div class="w-full md:w-1/2 flex justify-center">
+                <div class="w-64 h-64 md:w-80 md:h-80 bg-white rounded-full border-8 border-orange-200 shadow-2xl flex items-center justify-center overflow-hidden relative animate-float">
+                    <!-- Placeholder para Med -->
+                    <i class="fa-solid fa-paw text-9xl text-orange-300"></i>
+                    <div class="absolute bottom-6 text-center w-full text-orange-400 font-bold uppercase tracking-widest text-sm">Med El Oso</div>
+                </div>
+            </div>
+            
+            <div class="w-full md:w-1/2 text-center md:text-left">
+                <span class="bg-orange-100 text-orange-600 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wide mb-4 inline-block">Tu compañero de viaje</span>
+                <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Conoce a <span class="text-orange-500">Med</span></h2>
+                <p class="text-slate-600 text-lg mb-6">
+                    Aspiramos a que el aprendizaje sea una actividad agradable y motivadora. Con la guía de <strong>Med</strong>, nuestro oso acompañante, nunca estarás solo en tu camino hacia la fluidez.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100">
+                        <div class="font-bold text-slate-800 text-xl">Cercanía</div>
+                        <div class="text-sm text-slate-500">Siempre contigo</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100">
+                        <div class="font-bold text-slate-800 text-xl">Motivación</div>
+                        <div class="text-sm text-slate-500">Celebra tus logros</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-100 py-8 text-center">
+        <p class="text-slate-500 font-medium">© 2025 Language Playing — Aprende con diversión</p>
+        <div class="flex justify-center gap-4 mt-4 text-slate-400">
+            <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+    </footer>
+
+</body>
+</html>
